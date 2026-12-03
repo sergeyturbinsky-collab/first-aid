@@ -12,6 +12,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="עזרה ראשונה">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="לומדת עזרה ראשונה לקורסים בהיקף 22, 28 ו-44 שעות. פתחו את הקישור כדי להתקין את האפליקציה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="לומדת עזרה ראשונה: התקנת האפליקציה">
+<meta property="og:description" content="לחצו כדי להתקין את האפליקציה ולהיכנס לקורס עם מספר תעודת הזהות.">
+<meta property="og:url" content="https://sergeyturbinsky-collab.github.io/first-aid/">
+<meta property="og:image" content="https://sergeyturbinsky-collab.github.io/first-aid/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">
@@ -308,6 +317,7 @@ label.field input{border:1px solid var(--line);border-radius:10px;padding:.6rem 
 .consent{display:flex;gap:.55rem;align-items:flex-start;font-size:.92rem;color:var(--muted);margin:.8rem 0}
 .consent input{margin-top:.35rem;width:1.1rem;height:1.1rem;flex:none}
 .btn.wide{width:100%;justify-content:center;margin-top:.4rem}
+a.btn{text-decoration:none}
 .authcard .linkbtn{margin-top:.8rem}
 .loading{color:var(--muted)}
 .meter .who{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16rem}
@@ -2718,6 +2728,11 @@ function platform(){
   return { ios, inApp, android, samsung, firefox, edge, macSafari };
 }
 
+const pageUrl = () => location.href.split("#")[0].split("?")[0];
+const chromeIntent = () => `intent://${pageUrl().replace(/^https?:\/\//, "")}#Intent;scheme=https;package=com.android.chrome;end`;
+const safariLink = () => "x-safari-" + pageUrl();
+let triedRedirect = false;
+
 function installView(justInstalled){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
   const p = platform();
@@ -2725,11 +2740,10 @@ function installView(justInstalled){
   if (justInstalled){
     how = `<div class="msg ok">האפליקציה הותקנה. סגרו את הדף הזה ופתחו את "עזרה ראשונה" ממסך הבית או מרשימת האפליקציות.</div>`;
   } else if (p.inApp){
-    how = `<p>פתחתם את הקישור מתוך אפליקציה אחרת (למשל וואטסאפ), ושם אי אפשר להתקין. פתחו אותו בדפדפן הרגיל:</p>
-      <ol class="isteps"><li>לחצו על תפריט <span class="kbd">⋮</span> או <span class="kbd">···</span> בפינת המסך.</li>
-      <li>בחרו <b>"פתיחה בדפדפן"</b> (או "Open in Safari" / "Open in Chrome").</li></ol>
-      <p>אפשר גם להעתיק את הקישור ולהדביק אותו ב-${p.ios ? "Safari" : "Chrome"}:</p>
-      <div class="copyrow"><input id="lnk" readonly value="${esc(location.href.split("#")[0])}" aria-label="קישור"><button class="btn small" type="button" id="cp">העתקה</button></div>`;
+    how = `<p>כדי להתקין, צריך לפתוח את הקישור בדפדפן ${p.ios ? "Safari" : "Chrome"}. לחצו על הכפתור:</p>
+      <a class="btn primary wide" id="openExt" href="${esc(p.ios ? safariLink() : chromeIntent())}">פתיחת עמוד ההתקנה ב-${p.ios ? "Safari" : "Chrome"}</a>
+      <p class="wlead" style="margin-top:.8rem">אם הכפתור לא עובד: לחצו על תפריט <span class="kbd">⋮</span> או <span class="kbd">···</span> בפינת המסך ובחרו <b>"פתיחה בדפדפן"</b>, או העתיקו את הקישור והדביקו אותו בדפדפן.</p>
+      <div class="copyrow"><input id="lnk" readonly value="${esc(pageUrl())}" aria-label="קישור"><button class="btn small" type="button" id="cp">העתקה</button></div>`;
   } else if (installEvt){
     how = `<button class="btn primary wide" type="button" id="doInstall">התקנת האפליקציה</button>
       <p class="wlead" style="margin-top:.6rem">אחרי ההתקנה פתחו את "עזרה ראשונה" ממסך הבית או מרשימת האפליקציות.</p>`;
@@ -2738,7 +2752,8 @@ function installView(justInstalled){
       <li>לחצו על כפתור <b>השיתוף</b> <span class="kbd">⬆︎</span> (בתחתית המסך ב-Safari, או בשורת הכתובת).</li>
       <li>גללו ובחרו <b>"הוספה למסך הבית"</b>.</li>
       <li>לחצו <b>"הוסף"</b>.</li>
-      <li>סגרו את הדפדפן ופתחו את <b>"עזרה ראשונה"</b> ממסך הבית.</li></ol>`;
+      <li>סגרו את הדפדפן ופתחו את <b>"עזרה ראשונה"</b> ממסך הבית.</li></ol>
+      <p class="wlead">לא מופיעה האפשרות "הוספה למסך הבית"? כנראה הקישור נפתח בתוך אפליקציה אחרת. <a href="${esc(safariLink())}">פתחו אותו ב-Safari</a> ונסו שוב.</p>`;
   } else if (p.macSafari){
     how = `<ol class="isteps"><li>בתפריט העליון בחרו <b>קובץ ← הוספה ל-Dock</b> (File ← Add to Dock).</li><li>פתחו את <b>"עזרה ראשונה"</b> מה-Dock.</li></ol>
       <p class="wlead">אם האפשרות לא מופיעה, עדכנו את macOS או פתחו את הקישור ב-Chrome.</p>`;
@@ -2749,7 +2764,7 @@ function installView(justInstalled){
     how = `<ol class="isteps"><li>לחצו על תפריט הדפדפן <span class="kbd">⋮</span> (בפינה העליונה${p.samsung ? " או התחתונה" : ""}).</li>
       <li>בחרו <b>"התקנת אפליקציה"</b> או <b>"הוספה למסך הבית"</b>.</li>
       <li>אשרו, ופתחו את <b>"עזרה ראשונה"</b> ממסך הבית.</li></ol>
-      <p class="wlead">אם לא מופיעה אפשרות כזו, פתחו את הקישור ב-Chrome.</p>`;
+      <p class="wlead">לא מופיעה אפשרות התקנה? כנראה הקישור נפתח בתוך אפליקציה אחרת. <a href="${esc(chromeIntent())}">פתחו אותו ב-Chrome</a> ונסו שוב.</p>`;
   } else {
     how = `<ol class="isteps"><li>לחצו על סמל ההתקנה <span class="kbd">⊕</span> בצד שורת הכתובת, או בתפריט <span class="kbd">⋮</span> בחרו <b>"${p.edge ? "אפליקציות ← התקנת אתר זה כאפליקציה" : "העברה, שמירה ושיתוף ← התקנת הדף כאפליקציה"}"</b>.</li>
       <li>אשרו את ההתקנה. האפליקציה תיפתח בחלון משלה.</li></ol>
@@ -2764,6 +2779,7 @@ function installView(justInstalled){
       <li>אין פרסומות, אין כלי מעקב ולא נשלחות התראות.</li>
       <li>הפרטים משמשים את מדריך הקורס בלבד: לניהול הקורס, למעקב אחר ההתקדמות ולהנפקת תעודה.</li>
     </ul></div>`);
+  if (p.inApp && p.android && !triedRedirect && !justInstalled){ triedRedirect = true; setTimeout(() => { location.href = chromeIntent(); }, 400); }
   const b = document.getElementById("doInstall");
   b && b.addEventListener("click", async () => {
     const ev = installEvt; if (!ev) return installView();
