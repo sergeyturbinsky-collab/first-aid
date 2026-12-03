@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "לומדת עזרה ראשונה",
+  "short_name": "עזרה ראשונה",
+  "description": "לומדת עזרה ראשונה לקורסים בהיקף 22, 28 ו-44 שעות",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6f5",
+  "theme_color": "#c8102e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
