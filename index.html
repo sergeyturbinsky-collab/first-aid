@@ -2110,15 +2110,20 @@ const fmtDate = (iso, withTime) => { if (!iso) return ""; const d = new Date(iso
 
 // ===== תקשורת עם השרת =====
 async function rpc(fn, args){
+  lastHttp = 0;
   const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: SUPA_KEY },
     body: JSON.stringify(args)
   });
-  if (!r.ok) throw new Error("http " + r.status);
+  if (!r.ok){ lastHttp = r.status; throw new Error("http " + r.status); }
+  lastHttp = 0;
   return r.json();
 }
-const NET_ERR = "לא הצלחנו להתחבר לשרת. בדקו את החיבור לאינטרנט ונסו שוב.";
+let lastHttp = 0;
+const NET_ERR_TXT = "לא הצלחנו להתחבר לשרת. בדקו את החיבור לאינטרנט ונסו שוב.";
+// הודעה נפרדת כשהשרת עונה אבל מסרב, כדי לא לבלבל עם בעיית אינטרנט
+Object.defineProperty(window, "NET_ERR", { get: () => lastHttp ? `השרת זמין אבל סירב לבקשה (קוד ${lastHttp}). פנו למדריך.` : NET_ERR_TXT });
 
 // ===== מצב =====
 const ls = {
