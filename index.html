@@ -6,8 +6,8 @@
 <title>לומדת עזרה ראשונה</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b2a6b">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192-v2.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="עזרה ראשונה">
@@ -2993,9 +2993,9 @@ function installView(justInstalled){
       <p class="wlead" style="margin-top:.6rem">אחרי ההתקנה פתחו את "עזרה ראשונה" ממסך הבית או מרשימת האפליקציות.</p>`;
   } else if (p.ios){
     how = `<ol class="isteps">
-      <li>לחצו על כפתור <b>השיתוף</b> <span class="kbd">⬆︎</span> (בתחתית המסך ב-Safari, או בשורת הכתובת).</li>
-      <li>גללו ובחרו <b>"הוספה למסך הבית"</b>.</li>
-      <li>לחצו <b>"הוסף"</b>.</li>
+      <li>ב-Safari לחצו על <span class="kbd">···</span> (שלוש הנקודות ליד שורת הכתובת) ובחרו <b>"שיתוף"</b>. בגרסאות iOS ישנות, כפתור השיתוף <span class="kbd">⬆︎</span> נמצא ישירות בתחתית המסך.</li>
+      <li>גללו ובחרו <b>"הוספה למסך הבית"</b>. אם היא לא ברשימה, גללו לסוף ולחצו "עריכת פעולות" כדי להוסיף אותה.</li>
+      <li>ודאו שהמתג <b>"פתיחה כאפליקציית רשת"</b> (Open as Web App) דלוק, אם הוא מופיע, ולחצו <b>"הוסף"</b>.</li>
       <li>סגרו את הדפדפן ופתחו את <b>"עזרה ראשונה"</b> ממסך הבית.</li></ol>
       <p class="wlead">לא מופיעה האפשרות "הוספה למסך הבית"? כנראה הקישור נפתח בתוך אפליקציה אחרת. <a href="${esc(safariLink())}">פתחו אותו ב-Safari</a> ונסו שוב.</p>`;
   } else if (p.macSafari){
@@ -3039,7 +3039,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261205155706";
+const APP_VERSION = "20261205160346";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
