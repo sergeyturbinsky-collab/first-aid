@@ -349,6 +349,23 @@ details.sec summary{cursor:pointer;font-weight:700}
 .kbd{display:inline-block;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:0 .35rem;font-weight:700;white-space:nowrap}
 .copyrow{display:flex;gap:.4rem;margin-top:.6rem}
 .copyrow input{flex:1;min-width:0;font:inherit;font-size:.9rem;direction:ltr;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;background:var(--paper);color:var(--ink)}
+
+/* ===== קריאה לעזרה ===== */
+.sosbtn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin:0 0 1rem;padding:.85rem 1rem;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-size:1.25rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.sosbtn:hover{filter:brightness(1.07)}
+.sosbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sosicon{display:inline-flex;background:rgba(255,255,255,.2);border-radius:50%;padding:.3rem}
+.authcard .sosbtn{margin-top:.2rem}
+.sospage h1{font-family:var(--font-display);font-weight:400;font-size:1.9rem;margin:.4rem 0 .3rem}
+.soslist{display:grid;gap:.7rem;margin-top:1rem}
+.soscard{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.soscard:hover,.soscard:focus-visible{border-color:var(--accent)}
+.sosnum{flex:none;min-width:5.2rem;font-family:var(--font-display);font-size:1.7rem;color:var(--accent);direction:ltr;text-align:center}
+.sosname{flex:1;min-width:0}
+.sosname b{display:block;font-size:1.1rem}
+.sosname small{color:var(--muted)}
+.soscall{flex:none;background:var(--accent);color:#fff;font-weight:700;border-radius:99px;padding:.35rem .9rem}
+@media (max-width:420px){.sosnum{min-width:0;font-size:1.35rem}.soscard{gap:.6rem;padding:.85rem}}
 </style>
 </head>
 <body>
@@ -2178,6 +2195,33 @@ function goHome(){ if (S || preview) home(); else if (adminPin) adminHome(); els
 
 function loading(t){ cleanupWidgets(); app.innerHTML = `<div class="wrap"><p class="loading">${esc(t || "טוען...")}</p></div>`; }
 
+/* =================== קריאה לעזרה =================== */
+const EMERGENCY = [
+  { name: 'מד"א', desc: "מגן דוד אדום: אמבולנס ונט\"ן", num: "101" },
+  { name: "משטרה", desc: "משטרת ישראל", num: "100" },
+  { name: "כבאות והצלה", desc: "שריפה, חילוץ, חומרים מסוכנים", num: "102" },
+  { name: "המרכז הארצי למידע בהרעלות", desc: "בית החולים רמב\"ם, 24 שעות ביממה", num: "04-7771900" }
+];
+const sosButton = () => `<button class="sosbtn" type="button" data-sos><span class="sosicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>לקרוא לעזרה</button>`;
+function bindSos(root){ (root || document).querySelectorAll("[data-sos]").forEach(b => b.addEventListener("click", emergencyView)); }
+
+function emergencyView(){
+  cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
+  app.innerHTML = `<div class="wrap sospage">
+    <h1>לקרוא לעזרה</h1>
+    <p class="wlead">לחצו על המספר כדי לחייג. בשיחה אמרו מה קרה, איפה אתם בדיוק וכמה נפגעים יש, ואל תנתקו עד שהמוקדן מסיים.</p>
+    <div class="soslist">
+      ${EMERGENCY.map(e => `<a class="soscard" href="tel:${e.num.replace(/\D/g, "")}" aria-label="חיוג ל${esc(e.name)}, ${esc(e.num)}">
+        <span class="sosnum">${esc(e.num)}</span>
+        <span class="sosname"><b>${esc(e.name)}</b><small>${esc(e.desc)}</small></span>
+        <span class="soscall" aria-hidden="true">חיוג</span></a>`).join("")}
+    </div>
+    <div class="row" style="margin-top:1.2rem"><button class="btn" type="button" id="sosBack">חזרה</button></div>
+  </div>`;
+  document.getElementById("sosBack").addEventListener("click", goHome);
+  toTop();
+}
+
 /* =================== כניסה והרשמה =================== */
 function authShell(inner){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
@@ -2189,7 +2233,8 @@ function authShell(inner){
 
 function loginView(msg){
   S = null;
-  authShell(`<h1>כניסה ללומדת עזרה ראשונה</h1>
+  authShell(`${sosButton()}
+    <h1>כניסה ללומדת עזרה ראשונה</h1>
     <p class="wlead">הכניסה מיועדת למשתתפי הקורס בלבד.</p>
     <form id="lf" novalidate>
       <label class="field" for="tz">מספר תעודת זהות<input id="tz" type="text" inputmode="numeric" autocomplete="off" maxlength="9" required></label>
@@ -2197,7 +2242,7 @@ function loginView(msg){
       <button class="btn primary wide" type="submit">כניסה</button>
     </form>`);
   const f = document.getElementById("lf"), tzI = document.getElementById("tz"), m = document.getElementById("lmsg");
-  tzI.focus();
+  bindSos(app);
   f.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const tz = tzI.value.replace(/\D/g, "");
@@ -2291,6 +2336,7 @@ function home(welcome){
   app.innerHTML = `
     ${preview ? `<div class="banner"><b>תצוגה מקדימה למדריך, קורס ${c.course} שעות.</b> כל הפרקים פתוחים, ההתקדמות לא נשמרת, וסימוני "עודכן" מראים מה השתנה לעומת המצגת.</div>` : ""}
     ${welcome ? `<div class="msg ok">ההרשמה הושלמה. ברוכים הבאים, ${esc(c.name)}!</div>` : ""}
+    ${sosButton()}
     <div class="intro">
       <h1>עזרה ראשונה: מהבסיס ועד הצלת חיים</h1>
       <p>קורס בהיקף <b>${c.course} שעות</b>: ${esc(COURSE_NAME[c.course])}. החלק המקוון בנוי מ-${list.length} פרקים לפי הסדר. בסוף כל פרק יש "בחן את עצמך", וצריך לענות נכון על כל השאלות כדי שהפרק הבא ייפתח. המבחן המסכם זמין בנפרד, בתחתית העמוד.</p>
@@ -2318,6 +2364,7 @@ function home(welcome){
     </div>
     <div class="foot"><span>התוכן מבוסס על מצגת הקורס, ועודכן לפי הנחיות ההחייאה והעזרה הראשונה הבינלאומיות (2025). הלומדה היא החלק העיוני של הקורס ואינה מחליפה תרגול מעשי עם מדריך.</span></div>`;
   app.querySelectorAll("[data-ch]").forEach(b => b.addEventListener("click", () => chapter(+b.dataset.ch)));
+  bindSos(app);
   document.getElementById("toExam").addEventListener("click", examStart);
   toTop();
 }
@@ -2786,7 +2833,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261205153902";
+const APP_VERSION = "20261205154659";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
