@@ -2258,58 +2258,100 @@ const ENRICH = [
 function certDoc(d){
   const e = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const logo = d.logoUrl || "logo.png";
+  const star = (fill, inner) => `<g fill="${fill}"><rect x="-4" y="-16" width="8" height="32" rx="1.2"/><rect x="-4" y="-16" width="8" height="32" rx="1.2" transform="rotate(60)"/><rect x="-4" y="-16" width="8" height="32" rx="1.2" transform="rotate(-60)"/>${inner ? `<rect x="-1" y="-12" width="2" height="24" fill="${inner}"/>` : ""}</g>`;
+  const corner = `<svg viewBox="0 0 60 60" class="corner"><path d="M4 56V18Q4 4 18 4h38" fill="none" stroke="#b08d3e" stroke-width="2.2"/><path d="M11 56V22Q11 11 22 11h34" fill="none" stroke="#0b2a6b" stroke-width="1"/><path d="M18 13l5 5-5 5-5-5z" fill="#c8102e"/></svg>`;
   return `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>תעודת סיום - ${e(d.name)}</title>
-${d.fontsHtml || `<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">`}
+${d.fontsHtml || `<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Secular+One&display=swap" rel="stylesheet">`}
 <style>
 @page{size:A4 landscape;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;background:#e9eef2}
 body{font-family:Assistant,Arial,sans-serif;color:#13232b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:297mm;height:210mm;margin:0 auto;background:#fff;position:relative;overflow:hidden;padding:12mm}
-.frame{position:absolute;inset:8mm;border:2.2mm solid #0b2a6b;border-radius:4mm}
-.frame::after{content:"";position:absolute;inset:2.2mm;border:.6mm solid #c8102e;border-radius:2.5mm}
-.inner{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8mm 22mm 4mm}
-.logo{background:#d6ecfb;border-radius:6mm;padding:4mm 11mm;margin-bottom:6mm}
-.logo img{display:block;height:36mm;width:auto}
-h1{font-family:"Secular One",Assistant,sans-serif;font-weight:400;font-size:17mm;line-height:1.05;margin:0;color:#0b2a6b}
-.sub{font-size:6.6mm;color:#c8102e;font-weight:700;margin:2mm 0 7mm}
-.to{font-size:5.8mm;margin:0}
-.name{font-family:"Secular One",Assistant,sans-serif;font-size:14mm;line-height:1.15;margin:1.5mm 0 0;color:#13232b}
-.id{font-size:5mm;color:#56666b;margin:1mm 0 5mm}
-.body{font-size:6mm;line-height:1.6;max-width:225mm;margin:0}
+.page{width:297mm;height:210mm;margin:0 auto;background:#d6ecfb;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:#d6ecfb}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.wm{position:absolute;left:50%;top:54%;width:120mm;height:120mm;transform:translate(-50%,-50%);opacity:.06}
+.b1{position:absolute;inset:6mm;border:2.6mm solid #0b2a6b;border-bottom-width:8mm;border-radius:2mm}
+.b2{position:absolute;inset:10.5mm 10.5mm 16mm;border:.9mm solid #b08d3e}
+.b3{position:absolute;inset:12.2mm 12.2mm 17.7mm;border:.3mm solid #c8102e}
+.corner{position:absolute;width:14mm;height:14mm}
+.c1{top:14mm;right:14mm;transform:scaleX(-1)}.c2{top:14mm;left:14mm}.c3{bottom:19.5mm;left:14mm;transform:scaleY(-1)}.c4{bottom:19.5mm;right:14mm;transform:scale(-1,-1)}
+.inner{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16mm 30mm 20mm}
+.logo{padding:0}
+.logo img{display:block;height:26mm;width:auto}
+.eng{margin:4mm 0 0;font:700 3.6mm Assistant,Arial,sans-serif;letter-spacing:1.6mm;color:#b08d3e;direction:ltr}
+h1{font-family:"Frank Ruhl Libre","Secular One",serif;font-weight:900;font-size:17mm;line-height:1;margin:1mm 0 0;color:#0b2a6b;letter-spacing:.3mm}
+.div{display:flex;align-items:center;gap:3mm;margin:2.5mm 0 2mm;width:120mm}
+.div i{flex:1;height:.5mm;background:linear-gradient(90deg,transparent,#b08d3e)}
+.div i:last-child{background:linear-gradient(90deg,#b08d3e,transparent)}
+.div svg{width:7mm;height:7mm}
+.sub{font-size:5.6mm;color:#c8102e;font-weight:700;margin:0 0 3mm}
+.to{font-size:5mm;margin:0;color:#3c4c52}
+.name{font-family:"Frank Ruhl Libre","Secular One",serif;font-weight:700;font-size:15mm;line-height:1.15;margin:.5mm 0 0;color:#0b2a6b}
+.uline{width:110mm;height:.6mm;background:linear-gradient(90deg,transparent,#b08d3e 20%,#d9bf77 50%,#b08d3e 80%,transparent);margin:.5mm 0 1mm}
+.id{font-size:4.8mm;color:#13232b;font-weight:700;margin:0 0 3mm}
+.body{font-size:5.4mm;line-height:1.65;max-width:220mm;margin:0}
 .body b{color:#0b2a6b}
-.hours{display:inline-block;background:#0b2a6b;color:#fff;border-radius:3mm;padding:.4mm 4mm;font-weight:700}
-.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:4.8mm}
-.sig{width:72mm;text-align:center}
-.sig .line{border-bottom:.4mm solid #13232b;margin-bottom:1.5mm;height:12mm;display:flex;align-items:flex-end;justify-content:center;font-weight:700}
-.sig .line span{transform:translateY(-2mm)}
-.muted{color:#56666b}
-.contact{margin-top:3mm;font-size:4mm;color:#0b2a6b;letter-spacing:.1mm}
+.hours{display:inline-block;background:#0b2a6b;color:#fff;border-radius:2.5mm;padding:0 3.5mm;font-weight:700;border:.4mm solid #b08d3e}
+.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end}
+.date{width:62mm;text-align:center;font-size:4.4mm;color:#3c4c52}
+.date b{display:block;font-size:5.2mm;color:#0b2a6b;border-bottom:.4mm solid #b08d3e;padding-bottom:1mm;margin-bottom:1mm}
+.dsig{display:flex;align-items:center;gap:3mm}
+.seal{width:34mm;height:40mm;transform:rotate(-6deg)}
+.cap{display:flex;flex-direction:column;text-align:right;line-height:1.25}
+.cap b{font-family:"Frank Ruhl Libre","Secular One",serif;font-weight:700;font-size:6mm;color:#0b2a6b}
+.cap span{font-size:4mm;color:#13232b}
+.cap small{font-size:3.5mm;color:#b08d3e;font-weight:700;letter-spacing:.2mm}
+.contact{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:3.6mm;line-height:6mm;color:#fff;letter-spacing:.2mm}
+.contact span{color:#d9bf77}
 .bar{position:fixed;top:0;inset-inline:0;background:#0b2a6b;color:#fff;padding:10px;display:flex;gap:10px;justify-content:center;font:16px Assistant,Arial,sans-serif;z-index:5}
 .bar button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:#c8102e;color:#fff}
 .bar button.sec{background:#fff;color:#0b2a6b}
 @media screen{body{padding:64px 0 24px}.page{box-shadow:0 4px 24px rgba(0,0,0,.18)}}
-@media print{.bar{display:none}body{background:#fff}}
+@media print{.bar{display:none}body{background:#fff;padding:0}}
 </style></head><body>
 ${d.noBar ? "" : `<div class="bar"><button type="button" onclick="window.print()">הדפסה / שמירה כ-PDF</button><button type="button" class="sec" onclick="window.close()">סגירה</button></div>`}
-<div class="page"><div class="frame"></div><div class="inner">
-  <div class="logo"><img src="${e(logo)}" alt="HMS First Aid Training"></div>
-  <h1>תעודת סיום קורס</h1>
-  <div class="sub">עזרה ראשונה בהיקף ${e(d.hours)} שעות</div>
-  <p class="to">תעודה זו מוענקת ל</p>
-  <div class="name">${e(d.name)}</div>
-  ${d.tz ? `<div class="id">ת.ז. ${e(d.tz)}</div>` : `<div class="id">&nbsp;</div>`}
-  <p class="body">על השתתפות ב<b>${e(d.courseName)}</b> בהיקף <span class="hours">${e(d.hours)} שעות</span>,<br>
-    שהתקיים בין התאריכים <b>${e(d.start)}</b> ל-<b>${e(d.end)}</b>,<br>
-    ועמד/ה בכל התנאים העיוניים והמעשיים.</p>
-  <div class="foot">
-    <div class="sig"><div class="line"><span>${e(d.instructor || "")}</span></div>המדריך</div>
-    <div class="muted">תאריך הנפקה: ${e(d.issued)}</div>
-    <div class="sig"><div class="line"></div>חתימה</div>
+<div class="page">
+  <div class="bg"><svg aria-hidden="true"><defs><pattern id="gl" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="8" fill="none" stroke="#c0daf0" stroke-width=".5"/><circle cx="16" cy="0" r="8" fill="none" stroke="#c0daf0" stroke-width=".5"/><circle cx="0" cy="16" r="8" fill="none" stroke="#c0daf0" stroke-width=".5"/><circle cx="16" cy="16" r="8" fill="none" stroke="#c0daf0" stroke-width=".5"/><circle cx="8" cy="8" r="8" fill="none" stroke="#c8e0f3" stroke-width=".4"/></pattern></defs><rect width="100%" height="100%" fill="url(#gl)" opacity=".55"/></svg></div>
+  <svg class="wm" viewBox="-20 -20 40 40" aria-hidden="true">${star("#0b2a6b", "#fff")}</svg>
+  <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+  <div class="corner c1">${corner}</div><div class="corner c2">${corner}</div><div class="corner c3">${corner}</div><div class="corner c4">${corner}</div>
+  <div class="inner">
+    <div class="logo"><img src="${e(logo)}" alt="HMS First Aid Training"></div>
+    <div class="eng">CERTIFICATE OF COMPLETION</div>
+    <h1>תעודת סיום קורס</h1>
+    <div class="div"><i></i><svg viewBox="-20 -20 40 40" aria-hidden="true">${star("#c8102e", "")}</svg><i></i></div>
+    <div class="sub">עזרה ראשונה בהיקף ${e(d.hours)} שעות</div>
+    <p class="to">תעודה זו מוענקת בזאת ל</p>
+    <div class="name">${e(d.name)}</div>
+    <div class="uline"></div>
+    ${d.tz ? `<div class="id">ת.ז. ${e(d.tz)}</div>` : `<div class="id">&nbsp;</div>`}
+    <p class="body">על השתתפות ב<b>${e(d.courseName)}</b> בהיקף <span class="hours">${e(d.hours)} שעות</span>,<br>
+      שהתקיים בין התאריכים <b>${e(d.start)}</b> ל-<b>${e(d.end)}</b>,<br>
+      ועמד/ה בכל התנאים העיוניים והמעשיים.</p>
+    <div class="foot">
+      <div class="date"><b>${e(d.issued)}</b>תאריך הנפקה</div>
+      <div class="dsig">
+        <svg class="seal" viewBox="0 0 200 232" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+          <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3c97f"/><stop offset=".5" stop-color="#b08d3e"/><stop offset="1" stop-color="#d9bf77"/></linearGradient>
+            <path id="sealArc" d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
+          <path d="M70 160 L52 228 L70 216 L84 230 L96 168Z" fill="#c8102e"/><path d="M130 160 L148 228 L130 216 L116 230 L104 168Z" fill="#0b2a6b"/>
+          <polygon points="100.0,2.0 107.8,10.3 117.0,3.5 123.3,13.1 133.5,7.9 138.0,18.4 149.0,15.1 151.6,26.3 163.0,24.9 163.6,36.4 175.1,37.0 173.7,48.4 184.9,51.0 181.6,62.0 192.1,66.5 186.9,76.7 196.5,83.0 189.7,92.2 198.0,100.0 189.7,107.8 196.5,117.0 186.9,123.3 192.1,133.5 181.6,138.0 184.9,149.0 173.7,151.6 175.1,163.0 163.6,163.6 163.0,175.1 151.6,173.7 149.0,184.9 138.0,181.6 133.5,192.1 123.3,186.9 117.0,196.5 107.8,189.7 100.0,198.0 92.2,189.7 83.0,196.5 76.7,186.9 66.5,192.1 62.0,181.6 51.0,184.9 48.4,173.7 37.0,175.1 36.4,163.6 24.9,163.0 26.3,151.6 15.1,149.0 18.4,138.0 7.9,133.5 13.1,123.3 3.5,117.0 10.3,107.8 2.0,100.0 10.3,92.2 3.5,83.0 13.1,76.7 7.9,66.5 18.4,62.0 15.1,51.0 26.3,48.4 24.9,37.0 36.4,36.4 37.0,24.9 48.4,26.3 51.0,15.1 62.0,18.4 66.5,7.9 76.7,13.1 83.0,3.5 92.2,10.3" fill="url(#gd)"/>
+          <circle cx="100" cy="100" r="84" fill="#0b2a6b"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#d9bf77" stroke-width="1.4"/>
+          <circle cx="100" cy="100" r="52" fill="#ffffff" stroke="#d9bf77" stroke-width="2"/>
+          <text font-family="Assistant,Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" direction="ltr" unicode-bidi="bidi-override"><textPath href="#sealArc" xlink:href="#sealArc" startOffset="0" textLength="404" lengthAdjust="spacing">HMS FIRST AID TRAINING • YOUR HEALTH - OUR DUTY •</textPath></text>
+          <g transform="translate(100 78) scale(.85)">${star("#0b2a6b", "#fff")}</g>
+          <text x="100" y="114" text-anchor="middle" font-family="Frank Ruhl Libre,Secular One,Arial,sans-serif" font-weight="700" font-size="14" fill="#0b2a6b">מחלקת הדרכה</text>
+          <text x="100" y="131" text-anchor="middle" font-family="Assistant,Arial,sans-serif" font-size="10.5" fill="#c8102e" font-weight="700" direction="ltr">${e(d.issued)}</text>
+        </svg>
+        <div class="cap"><b>מחלקת הדרכה</b><span>HMS First Aid Training</span><small>חתימה דיגיטלית</small></div>
+      </div>
+    </div>
   </div>
   <div class="contact">HMS First Aid Training · <span dir="ltr">Haidarmeds@gmail.com</span> · <span dir="ltr">055-2401654</span></div>
-</div></div>
+</div>
 </body></html>`;
 }
 
@@ -3035,7 +3077,6 @@ function certDialog(s){
     </div>
     <label class="field" for="cdHours">היקף הקורס<select id="cdHours">${[22, 28, 44].map(h => `<option value="${h}" ${h === s.course ? "selected" : ""}>${h} שעות: ${esc(COURSE_NAME[h])}</option>`).join("")}</select></label>
     <label class="consent"><input id="cdTz" type="checkbox" checked> להציג את מספר תעודת הזהות על התעודה</label>
-    <label class="field" for="cdInst">שם המדריך <small>(לא חובה, יופיע מעל קו החתימה)</small><input id="cdInst" type="text" value="${esc(ls.get("fa-instructor") || "")}"></label>
     <div id="cdMsg" aria-live="polite"></div>
     <div class="row"><button class="btn primary" type="button" id="cdGo">הצגת התעודה להדפסה / PDF</button><button class="btn" type="button" id="cdX">ביטול</button></div>
   </div>`;
@@ -3050,14 +3091,13 @@ function certDialog(s){
   document.getElementById("cdGo").addEventListener("click", () => {
     const name = document.getElementById("cdName").value.trim();
     const start = document.getElementById("cdStart").value, end = document.getElementById("cdEnd").value;
-    const hours = +document.getElementById("cdHours").value, inst = document.getElementById("cdInst").value.trim();
+    const hours = +document.getElementById("cdHours").value;
     const m = document.getElementById("cdMsg");
     if (!name){ m.innerHTML = `<div class="msg bad">חסר שם.</div>`; return; }
     if (!start || !end){ m.innerHTML = `<div class="msg bad">חסר תאריך התחלה או סיום.</div>`; return; }
     if (start > end){ m.innerHTML = `<div class="msg bad">תאריך ההתחלה מאוחר מתאריך הסיום.</div>`; return; }
-    ls.set("fa-instructor", inst || null);
     const html = certDoc({ name, tz: document.getElementById("cdTz").checked ? s.tz : "", hours, courseName: "קורס " + COURSE_NAME[hours],
-      start: ilDate(start), end: ilDate(end), issued: ilDate(isoDay(new Date().toISOString())), instructor: inst,
+      start: ilDate(start), end: ilDate(end), issued: ilDate(isoDay(new Date().toISOString())),
       logoUrl: logoData || new URL("logo.png", location.href).href });
     const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
     const w = window.open(url, "_blank");
@@ -3179,7 +3219,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261205163136";
+const APP_VERSION = "20261205164539";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
