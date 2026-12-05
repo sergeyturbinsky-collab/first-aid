@@ -6,8 +6,8 @@
 <title>לומדת עזרה ראשונה</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b2a6b">
-<link rel="icon" type="image/png" href="icon-192-v2.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" href="icon-192-v3.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="עזרה ראשונה">
@@ -389,6 +389,17 @@ details.sec summary{cursor:pointer;font-weight:700}
 .enlist{display:grid;gap:.6rem;margin-top:1rem}
 @media (max-width:640px){.brandlogo{height:34px}}
 .tag.done{background:var(--ok-bg);color:var(--ok)}
+
+/* ===== הסבר התקנה באייפון ===== */
+.iossteps{list-style:none;counter-reset:s;margin:.8rem 0;padding:0;display:grid;gap:.55rem}
+.iossteps li{counter-increment:s;display:flex;align-items:center;gap:.7rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem}
+.iossteps li::before{content:counter(s);flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.iosico{flex:none;width:2.4rem;height:2.4rem;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#007aff}
+.iossteps small{display:block;color:var(--muted);font-size:.85rem}
+.iospoint{position:fixed;bottom:max(.6rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;color:#007aff;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:.3rem .8rem;box-shadow:0 2px 10px rgba(0,0,0,.12);animation:iosb 1.2s ease-in-out infinite;z-index:50}
+@keyframes iosb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+@media (prefers-reduced-motion:reduce){.iospoint{animation:none}}
+.auth:has(.iospoint){padding-bottom:5rem}
 </style>
 </head>
 <body>
@@ -2992,12 +3003,19 @@ function installView(justInstalled){
     how = `<button class="btn primary wide" type="button" id="doInstall">התקנת האפליקציה</button>
       <p class="wlead" style="margin-top:.6rem">אחרי ההתקנה פתחו את "עזרה ראשונה" ממסך הבית או מרשימת האפליקציות.</p>`;
   } else if (p.ios){
-    how = `<ol class="isteps">
-      <li>ב-Safari לחצו על <span class="kbd">···</span> (שלוש הנקודות ליד שורת הכתובת) ובחרו <b>"שיתוף"</b>. בגרסאות iOS ישנות, כפתור השיתוף <span class="kbd">⬆︎</span> נמצא ישירות בתחתית המסך.</li>
-      <li>גללו ובחרו <b>"הוספה למסך הבית"</b>. אם היא לא ברשימה, גללו לסוף ולחצו "עריכת פעולות" כדי להוסיף אותה.</li>
-      <li>ודאו שהמתג <b>"פתיחה כאפליקציית רשת"</b> (Open as Web App) דלוק, אם הוא מופיע, ולחצו <b>"הוסף"</b>.</li>
-      <li>סגרו את הדפדפן ופתחו את <b>"עזרה ראשונה"</b> ממסך הבית.</li></ol>
-      <p class="wlead">לא מופיעה האפשרות "הוספה למסך הבית"? כנראה הקישור נפתח בתוך אפליקציה אחרת. <a href="${esc(safariLink())}">פתחו אותו ב-Safari</a> ונסו שוב.</p>`;
+    const otherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+    how = `${otherBrowser ? `<p>באייפון הכי פשוט להתקין מ-Safari:</p>
+      <a class="btn primary wide" href="${esc(safariLink())}">פתיחת עמוד ההתקנה ב-Safari</a>
+      <p class="wlead" style="margin:.8rem 0 .2rem">או, בדפדפן הזה:</p>` : `<p><b>באייפון ההתקנה נעשית דרך התפריט של Safari.</b> זה לוקח כחצי דקה:</p>`}
+      <ol class="iossteps">
+        <li><span class="iosico"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></span><span>לחצו על <b>שלוש הנקודות</b> בשורת הכתובת, בתחתית המסך.<small>בגרסאות ישנות של iOS: מדלגים ישר לשלב הבא.</small></span></li>
+        <li><span class="iosico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span><span>לחצו על <b>"שיתוף"</b>.</span></li>
+        <li><span class="iosico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span>גללו למטה ולחצו <b>"הוספה למסך הבית"</b>.<small>לא מופיע? בסוף הרשימה: "עריכת פעולות", והוסיפו אותו.</small></span></li>
+        <li><span class="iosico"><svg viewBox="0 0 34 20" width="30" height="18"><rect width="34" height="20" rx="10" fill="#34c759"/><circle cx="24" cy="10" r="8" fill="#fff"/></svg></span><span>ודאו ש<b>"פתיחה כאפליקציית רשת"</b> דלוק, אם מופיע, ולחצו <b>"הוסף"</b>.</span></li>
+        <li><span class="iosico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg></span><span>סגרו את Safari ופתחו את <b>"עזרה ראשונה"</b> ממסך הבית.</span></li>
+      </ol>
+      <p class="wlead">לא רואים את שלוש הנקודות או את כפתור השיתוף? כנראה הקישור נפתח בתוך אפליקציה אחרת. <a href="${esc(safariLink())}">פתחו אותו ב-Safari</a>.</p>
+      <div class="iospoint" aria-hidden="true"><span>מתחילים כאן למטה</span><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 4v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
   } else if (p.macSafari){
     how = `<ol class="isteps"><li>בתפריט העליון בחרו <b>קובץ ← הוספה ל-Dock</b> (File ← Add to Dock).</li><li>פתחו את <b>"עזרה ראשונה"</b> מה-Dock.</li></ol>
       <p class="wlead">אם האפשרות לא מופיעה, עדכנו את macOS או פתחו את הקישור ב-Chrome.</p>`;
@@ -3039,7 +3057,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261205160346";
+const APP_VERSION = "20261205161110";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
