@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>לומדת עזרה ראשונה</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c8102e">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#0b2a6b">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -366,12 +366,35 @@ details.sec summary{cursor:pointer;font-weight:700}
 .sosname small{color:var(--muted)}
 .soscall{flex:none;background:var(--accent);color:#fff;font-weight:700;border-radius:99px;padding:.35rem .9rem}
 @media (max-width:420px){.sosnum{min-width:0;font-size:1.35rem}.soscard{gap:.6rem;padding:.85rem}}
+
+/* ===== לוגו, מסך בית ועמודי העשרה ===== */
+.brandlogo{height:40px;width:auto;display:block}
+.authlogo{display:block;width:min(260px,80%);height:auto;margin:0 auto .6rem}
+.cert .certlogo{display:block;width:min(240px,70%);height:auto;margin:0 auto .4rem}
+.hubhead{text-align:center;margin:.4rem 0 1rem}
+.hubhead .hublogo{display:block;width:min(320px,85%);height:auto;margin:0 auto .6rem}
+.hubhead h1{font-family:var(--font-display);font-weight:400;font-size:1.7rem;margin:.2rem 0}
+.hubhead p{color:var(--muted);margin:.2rem 0}
+.hubtile{display:flex;align-items:center;gap:1rem;width:100%;margin:0 0 .8rem;padding:1.1rem 1.2rem;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:right;cursor:pointer}
+.hubtile:hover,.hubtile:focus-visible{border-color:var(--accent)}
+.hubtile .ti{flex:none;width:3rem;height:3rem;border-radius:12px;display:grid;place-items:center;background:var(--key-bg);color:var(--accent)}
+.hubtile .tt{flex:1;min-width:0}
+.hubtile .tt b{display:block;font-size:1.25rem}
+.hubtile .tt span{color:var(--muted);font-size:.95rem}
+.hubtile .go{flex:none;color:var(--muted);font-size:1.4rem}
+.hubtile.locked{background:var(--paper);cursor:default}
+.hubtile.locked .ti{color:var(--muted)}
+.hubtile.locked .tt b{color:var(--muted)}
+.backrow{margin:.2rem 0 1rem}
+.enlist{display:grid;gap:.6rem;margin-top:1rem}
+@media (max-width:640px){.brandlogo{height:34px}}
+.tag.done{background:var(--ok-bg);color:var(--ok)}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <button class="brand" id="homeBtn" type="button" aria-label="חזרה לרשימת הפרקים">
-    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="0" y="0" width="30" height="30" rx="8" fill="var(--accent)"/><rect x="12" y="6" width="6" height="18" rx="1.5" fill="var(--card)"/><rect x="6" y="12" width="18" height="6" rx="1.5" fill="var(--card)"/></svg>
+  <button class="brand" id="homeBtn" type="button" aria-label="חזרה למסך הבית">
+    <img class="brandlogo" src="logo.png" alt="HMS First Aid Training" width="88" height="43">
     <b>לומדת עזרה ראשונה</b>
   </button>
   <div class="meter" id="meter"></div>
@@ -2100,6 +2123,116 @@ Object.assign(WD, {
     c: { t: "מצוין. במקרים כאלה, שוק מוקדם הוא הסיכוי הגדול ביותר להישרדות.", end: true } } }
 });
 
+/* ================= העשרות: נפתחות אחרי שהמדריך מסמן "סיים קורס" (טיוטה לאישור סרגיי) ================= */
+const ENRICH = [
+{ id: "psy", title: "עזרה ראשונה נפשית", sub: "איך עוזרים למי שנמצא בתגובת דחק",
+  sections: [
+    { h: "מה זה תגובת דחק?", html: `
+      <p>אחרי אירוע קשה, כמו תאונה, פיגוע או אסון, חלק מהאנשים מגיבים בתגובה רגשית חריפה גם כשלא נפגעו בגוף. זו תגובה טבעית למצב לא טבעי, והיא לא אומרת שמשהו "לא בסדר" עם האדם.</p>
+      <p><b>סימנים אפשריים:</b> קפיאה במקום ומבט מנותק, בכי או צעקות, רעד, נשימה מהירה, בלבול ושאלות חוזרות, תנועה או פעולה שחוזרת על עצמה בלי מטרה.</p>
+      <div class="key">קודם מוודאים שאין פגיעה גופנית ושהמקום בטוח. תגובת דחק לא באה במקום בדיקה רפואית.</div>` },
+    { h: "מה עושים", html: `
+      <ol class="steps">
+        <li><b>נשארים לידו.</b> לא משאירים אדם בתגובת דחק לבד.</li>
+        <li><b>מציגים את עצמכם בשם</b> ומדברים בקול רגוע, במשפטים קצרים וברורים.</li>
+        <li><b>שואלים שאלות פשוטות שדורשות לחשוב:</b> "איך קוראים לך?", "איפה אתה גר?", "כמה ילדים יש לך?".</li>
+        <li><b>נותנים משימה קטנה ומוחשית:</b> להחזיק בקבוק מים, לספור איתכם נשימות, לעזור לאסוף חפצים. עשייה מחזירה תחושת שליטה.</li>
+        <li><b>מסבירים מה קורה ומה יקרה עכשיו:</b> "האמבולנס בדרך, אני נשאר איתך עד שהוא מגיע".</li>
+        <li><b>מחברים לאנשים קרובים:</b> עוזרים לו להתקשר למשפחה או לחבר.</li>
+      </ol>
+      <div class="warn"><b>לא אומרים</b> "תירגע" או "זה כלום". <b>לא מתווכחים</b> ולא לוחצים עליו לספר מה ראה.</div>` },
+    { h: "גם אתם", html: `
+      <p>מי שעזר באירוע קשה עלול להרגיש את זה אחר כך: קושי להירדם, מחשבות שחוזרות, עצבנות. זה נפוץ ובדרך כלל חולף. מדברים על זה עם מישהו קרוב, ואם זה לא עובר, פונים לעזרה מקצועית.</p>
+      <div class="key"><b>ער"ן, עזרה ראשונה נפשית: 1201</b>, בכל שעה. אפשר לפנות גם אחרי אירוע, וגם בשביל מישהו אחר.</div>` }
+  ] },
+
+{ id: "mci", title: "אירוע רב נפגעים", sub: "מה עושה מגיש עזרה ראשונה עד שהצוותים מגיעים",
+  sections: [
+    { h: "בטיחות ודיווח", html: `
+      <ol class="steps">
+        <li><b>בטיחות קודם:</b> תנועה, אש, מבנה שעלול לקרוס, חשד לפיגוע נוסף. פצוע נוסף לא עוזר לאף אחד.</li>
+        <li><b>101:</b> מה קרה, איפה בדיוק, כמה נפגעים בערך, ואילו סכנות יש במקום.</li>
+      </ol>` },
+    { h: "סדר העבודה", html: `
+      <ul>
+        <li><b>מי שיכול ללכת:</b> מבקשים ממנו לעבור למקום בטוח ומוגדר, ולחכות שם. אם הוא יכול, שיעזור.</li>
+        <li><b>מי שלא הולך:</b> עוברים ביניהם מהר, ומטפלים רק במה שמציל חיים מיד: <b>עצירת דימום חמור</b> בלחץ או בחוסם עורקים, ו<b>פתיחת נתיב אוויר</b> או תנוחת התאוששות.</li>
+        <li><b>לא נתקעים עם נפגע אחד</b> כשיש אחרים שאפשר להציל בפעולה קצרה. גייסו עוברי אורח שילחצו על פצעים או ישבו ליד נפגעים.</li>
+        <li><b>כשהצוות הראשון מגיע:</b> מדווחים בקצרה מה ראיתם ומה עשיתם, ופועלים לפי ההנחיות שלו.</li>
+      </ul>
+      <div class="key">באירוע רב נפגעים הצוותים קובעים את סדר הטיפול והפינוי. התפקיד שלכם בדקות הראשונות: בטיחות, דיווח, ועצירת מה שהורג מהר.</div>` }
+  ] },
+
+{ id: "outdoor", title: "עזרה ראשונה בטיול ובשטח", sub: "הכנה, מניעה, והזמנת עזרה כשאין כתובת",
+  sections: [
+    { h: "לפני היציאה", html: `
+      <ul>
+        <li>מספרים למישהו שנשאר בבית לאן יוצאים, באיזה מסלול ומתי חוזרים.</li>
+        <li>בודקים תחזית ואזהרות שיטפונות. בחורף לא נכנסים לערוצי נחלים כשצפוי גשם, גם אם הגשם יורד רחוק.</li>
+        <li>לוקחים מספיק מים, כיסוי ראש, טלפון טעון ומטען נייד, ותיק עזרה ראשונה.</li>
+        <li>מכירים את מחלות הרקע והתרופות של המשתתפים, ומי נושא מזרק אפיפן.</li>
+      </ul>` },
+    { h: "בדרך", html: `
+      <ul>
+        <li>שותים לאורך כל הדרך, לא רק כשצמאים. נחים בצל, ומתכננים לא ללכת בשעות החמות.</li>
+        <li>לא חוצים מים זורמים, ובזמן שיטפון לא מתקרבים לערוץ.</li>
+        <li>מסתכלים איפה שמים ידיים ורגליים בין סלעים, בגלל נחשים ועקרבים.</li>
+      </ul>` },
+    { h: "כשצריך עזרה", html: `
+      <ul>
+        <li>חייגו 101. בשטח, <b>המיקום</b> הוא החלק הקשה: שתפו מיקום מהטלפון, ציינו את שם המסלול, סימון השביל ונקודת ציון בולטת.</li>
+        <li>הגעת העזרה בשטח לוקחת יותר זמן. נשארים עם הנפגע, שומרים על חום הגוף ומגינים עליו מהשמש.</li>
+        <li>אם הקליטה חלשה, נסו לעלות למקום גבוה, או שלחו מישהו שיתקשר.</li>
+      </ul>` }
+  ] },
+
+{ id: "kit", title: "תיק עזרה ראשונה לבית ולרכב", sub: "מה כדאי שיהיה, ואיך שומרים אותו מוכן",
+  sections: [
+    { h: "מה בתיק", html: `
+      <div class="tablewrap"><table>
+        <thead><tr><th>קבוצה</th><th>פריטים</th></tr></thead>
+        <tbody>
+          <tr><th>הגנה</th><td>כפפות חד-פעמיות, מסכת כיס להנשמה</td></tr>
+          <tr><th>דימום</th><td>תחבושות אישיות, פדי גזה, חוסם עורקים</td></tr>
+          <tr><th>חבישה וקיבוע</th><td>תחבושות משולשות, תחבושות גליל, פלסטרים בגדלים שונים, מספריים</td></tr>
+          <tr><th>כוויות וקירור</th><td>שקיות קירור, תחבושת לכוויות</td></tr>
+          <tr><th>כללי</th><td>שמיכה תרמית, פנס, עט ופנקס לרישום שעות וטיפולים</td></tr>
+        </tbody>
+      </table></div>
+      <p>אם במשפחה יש מי שזקוק לתרופה מצילת חיים (כמו מזרק אפיפן או משאף), היא צריכה להיות זמינה בבית וביציאות.</p>` },
+    { h: "לשמור אותו מוכן", html: `
+      <ul>
+        <li>בודקים את התיק לפחות פעם בשנה, ואחרי כל שימוש משלימים מה שחסר.</li>
+        <li>בודקים תוקף של פריטים שיש להם תוקף.</li>
+        <li>כל בני הבית יודעים איפה התיק נמצא. ברכב הוא במקום נגיש, לא מתחת לציוד בתא המטען.</li>
+        <li>בדקו איפה נמצא הדפיברילטור הקרוב לבית ולמקום העבודה.</li>
+      </ul>` }
+  ] },
+
+{ id: "home", title: "מניעת תאונות בבית ובילדים", sub: "רוב התאונות של ילדים קורות בבית, ורובן אפשר למנוע",
+  sections: [
+    { h: "הרעלות", html: `
+      <ul>
+        <li>תרופות וחומרי ניקוי נשמרים גבוה ובארון נעול, באריזה המקורית שלהם.</li>
+        <li>לא מעבירים חומרי ניקוי לבקבוקי שתייה.</li>
+        <li><b>סוללות כפתור ומגנטים קטנים:</b> אם ילד בלע אחד מהם, פונים מיד לבית חולים, גם אם הוא מרגיש טוב.</li>
+      </ul>` },
+    { h: "טביעה ונפילות", html: `
+      <ul>
+        <li>לא משאירים ילד קטן לבד באמבטיה או ליד מים, אפילו לרגע. טביעה קורה מהר ובשקט, גם במים רדודים.</li>
+        <li>לא מציבים רהיטים מתחת לחלונות, ומתקינים סורגים או מגבילי פתיחה.</li>
+        <li>מקבעים לקיר רהיטים כבדים וטלוויזיות, כדי שלא ייפלו על ילד שמטפס.</li>
+      </ul>` },
+    { h: "כוויות ורכב", html: `
+      <ul>
+        <li>משקאות חמים רחוק מהקצה של השולחן, וידיות הסירים מופנות פנימה.</li>
+        <li>לא מחזיקים ילד ביד בזמן ששותים משקה חם או מבשלים.</li>
+        <li><b>לא משאירים ילד ברכב</b>, אפילו לכמה דקות. ברכב סגור החום עולה מהר מאוד.</li>
+      </ul>
+      <div class="key">אם בכל זאת קרתה תאונה: כל מה שלמדתם בקורס, ו-101 כשצריך. לחומרים שנבלעו: המרכז הארצי למידע בהרעלות, <b>04-7771900</b>.</div>` }
+  ] }
+];
+
 // ===== הרכבת הפרקים לפי סדר הסילבוס =====
 (function(){
   const byId = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
@@ -2162,7 +2295,7 @@ const isOpen = (list, i) => !!preview || i === 0 || passed(list[i - 1].id) || pa
 
 function setSession(token, r){
   S = { token, course: r.course, name: r.name, email: r.email, phone: r.phone, progress: r.progress || [],
-        exam_best: r.exam_best, exam_passed: r.exam_passed, exam_attempts: r.exam_attempts };
+        exam_best: r.exam_best, exam_passed: r.exam_passed, exam_attempts: r.exam_attempts, completed: !!r.completed };
   ls.set("fa-token", token);
 }
 function sessionExpired(){ S = null; ls.set("fa-token", null); loginView("פג תוקף הכניסה. היכנסו שוב עם מספר תעודת הזהות."); }
@@ -2226,7 +2359,7 @@ function emergencyView(){
 function authShell(inner){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
   app.innerHTML = `<div class="auth"><div class="authcard">
-    <svg width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><rect x="0" y="0" width="30" height="30" rx="8" fill="var(--accent)"/><rect x="12" y="6" width="6" height="18" rx="1.5" fill="var(--card)"/><rect x="6" y="12" width="18" height="6" rx="1.5" fill="var(--card)"/></svg>
+    <img class="authlogo" src="logo.png" alt="HMS First Aid Training">
     ${inner}</div></div>`;
   toTop();
 }
@@ -2328,15 +2461,80 @@ function registerView(token, course, msg){
 }
 
 /* =================== מסך הבית =================== */
+const enrichOpen = () => !!preview || !!(S && S.completed);
 function home(welcome){
+  cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
+  const list = track(), c = ctx(), done = list.filter(ch => passed(ch.id)).length;
+  const examTxt = preview ? "" : (S.exam_passed ? ` · עברת את המבחן (${S.exam_best})` : (S.exam_best != null ? ` · ציון גבוה במבחן: ${S.exam_best}` : ""));
+  const open = enrichOpen();
+  app.innerHTML = `<div class="wrap hub">
+    ${preview ? `<div class="banner"><b>תצוגה מקדימה למדריך, קורס ${c.course} שעות.</b> כל הפרקים וההעשרות פתוחים, ההתקדמות לא נשמרת, וסימוני "עודכן" מראים מה השתנה לעומת המצגת.</div>` : ""}
+    ${welcome ? `<div class="msg ok">ההרשמה הושלמה. ברוכים הבאים, ${esc(c.name)}!</div>` : ""}
+    <div class="hubhead"><img class="hublogo" src="logo.png" alt="HMS First Aid Training">
+      <h1>${preview ? "לומדת עזרה ראשונה" : `שלום, ${esc(String(c.name || "").split(" ")[0])}`}</h1>
+      <p>קורס עזרה ראשונה בהיקף ${c.course} שעות: ${esc(COURSE_NAME[c.course])}</p></div>
+    ${sosButton()}
+    <button class="hubtile" type="button" id="toCourse"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5zM8 7v2h8V7z"/></svg></span>
+      <span class="tt"><b>הקורס שלי</b><span>${done} מתוך ${list.length} פרקים${examTxt}</span></span><span class="go" aria-hidden="true">‹</span></button>
+    <button class="hubtile ${open ? "" : "locked"}" type="button" id="toEnrich" ${open ? "" : 'aria-disabled="true"'}><span class="ti" aria-hidden="true">${open ? `<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>` : `<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>`}</span>
+      <span class="tt"><b>העשרות</b><span>${open ? `${ENRICH.length} נושאים להעמקה אחרי הקורס` : "ייפתח אחרי סיום הקורס, כולל החלק המעשי"}</span></span>${open ? '<span class="go" aria-hidden="true">‹</span>' : ""}</button>
+    <div id="hubmsg" aria-live="polite"></div>
+  </div>`;
+  bindSos(app);
+  document.getElementById("toCourse").addEventListener("click", courseView);
+  document.getElementById("toEnrich").addEventListener("click", () => {
+    if (enrichOpen()) return enrichView();
+    document.getElementById("hubmsg").innerHTML = `<div class="msg info">ההעשרות נפתחות אחרי שהמדריך מאשר שסיימת את הקורס, כולל החלק המעשי. אחרי האישור הן ייפתחו כאן אוטומטית.</div>`;
+  });
+  toTop();
+  // אם המדריך סימן סיום בזמן שהאפליקציה פתוחה: מרעננים את הסטטוס ברקע
+  if (!preview && S && !S.completed){
+    const tok = S.token;
+    rpc("lomda_me", { p_token: tok }).then(r => {
+      if (r && r.status === "ok" && r.completed && S && S.token === tok){ S.completed = true; if (document.getElementById("toEnrich")) home(); }
+    }).catch(() => {});
+  }
+}
+
+/* =================== העשרות =================== */
+function enrichView(){
+  if (!enrichOpen()) return home();
+  cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
+  app.innerHTML = `<div class="wrap">
+    <div class="backrow"><button class="linkbtn" type="button" id="toHub">חזרה למסך הבית</button></div>
+    <div class="chhead"><div class="crumb">העשרות</div><h1>העשרות</h1><p>נושאים להעמקה אחרי הקורס. אין בהם בוחן, וקוראים לפי הסדר שנוח לכם.</p></div>
+    <div class="enlist">${ENRICH.map((e, i) => `<button type="button" class="ch open" data-en="${i}"><span class="num">${i + 1}</span>
+      <span class="t"><b>${esc(e.title)}</b><span>${esc(e.sub)}</span></span><span class="pill">קריאה</span></button>`).join("")}</div>
+  </div>`;
+  document.getElementById("toHub").addEventListener("click", home);
+  app.querySelectorAll("[data-en]").forEach(b => b.addEventListener("click", () => enrichTopic(+b.dataset.en)));
+  toTop();
+}
+function enrichTopic(i){
+  if (!enrichOpen()) return home();
+  cleanupWidgets(); renderTop();
+  const e = ENRICH[i];
+  app.innerHTML = `<div class="wrap">
+    <div class="chhead"><div class="crumb">העשרה ${i + 1} מתוך ${ENRICH.length}</div><h1>${esc(e.title)}</h1><p>${esc(e.sub)}</p></div>
+    ${e.sections.map(s => `<section class="sec"><h2>${esc(s.h)}</h2>${s.html}</section>`).join("")}
+    <div class="row" style="margin-top:1rem">
+      ${i < ENRICH.length - 1 ? `<button class="btn primary" type="button" id="nextEn">להעשרה הבאה: ${esc(ENRICH[i + 1].title)}</button>` : ""}
+      <button class="btn" type="button" id="backEn">לרשימת ההעשרות</button></div>
+  </div>`;
+  const n = document.getElementById("nextEn"); n && n.addEventListener("click", () => enrichTopic(i + 1));
+  document.getElementById("backEn").addEventListener("click", enrichView);
+  toTop();
+}
+
+/* =================== הקורס שלי =================== */
+function courseView(){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
   const list = track(), c = ctx();
   const next = list.findIndex(ch => !passed(ch.id));
   const best = preview ? null : S.exam_best;
   app.innerHTML = `
     ${preview ? `<div class="banner"><b>תצוגה מקדימה למדריך, קורס ${c.course} שעות.</b> כל הפרקים פתוחים, ההתקדמות לא נשמרת, וסימוני "עודכן" מראים מה השתנה לעומת המצגת.</div>` : ""}
-    ${welcome ? `<div class="msg ok">ההרשמה הושלמה. ברוכים הבאים, ${esc(c.name)}!</div>` : ""}
-    ${sosButton()}
+    <div class="backrow"><button class="linkbtn" type="button" id="toHub">חזרה למסך הבית</button></div>
     <div class="intro">
       <h1>עזרה ראשונה: מהבסיס ועד הצלת חיים</h1>
       <p>קורס בהיקף <b>${c.course} שעות</b>: ${esc(COURSE_NAME[c.course])}. החלק המקוון בנוי מ-${list.length} פרקים לפי הסדר. בסוף כל פרק יש "בחן את עצמך", וצריך לענות נכון על כל השאלות כדי שהפרק הבא ייפתח. המבחן המסכם זמין בנפרד, בתחתית העמוד.</p>
@@ -2364,7 +2562,7 @@ function home(welcome){
     </div>
     <div class="foot"><span>התוכן מבוסס על מצגת הקורס, ועודכן לפי הנחיות ההחייאה והעזרה הראשונה הבינלאומיות (2025). הלומדה היא החלק העיוני של הקורס ואינה מחליפה תרגול מעשי עם מדריך.</span></div>`;
   app.querySelectorAll("[data-ch]").forEach(b => b.addEventListener("click", () => chapter(+b.dataset.ch)));
-  bindSos(app);
+  document.getElementById("toHub").addEventListener("click", home);
   document.getElementById("toExam").addEventListener("click", examStart);
   toTop();
 }
@@ -2372,7 +2570,7 @@ function home(welcome){
 /* =================== פרק =================== */
 function chapter(i){
   const list = track();
-  if (!isOpen(list, i)) return home();
+  if (!isOpen(list, i)) return courseView();
   cleanupWidgets(); renderTop();
   const c = list[i];
   app.innerHTML = `
@@ -2382,7 +2580,7 @@ function chapter(i){
       <div class="quiz" id="quiz"></div>
       <div class="row" style="margin-top:1rem"><button class="btn" type="button" id="back">חזרה לרשימת הפרקים</button></div>
     </div>`;
-  document.getElementById("back").addEventListener("click", home);
+  document.getElementById("back").addEventListener("click", courseView);
   mountWidgets(app);
   renderQuiz(i);
   toTop();
@@ -2480,7 +2678,7 @@ function examStart(){
       ${doneAll ? "" : `<div class="msg info">עדיין לא סיימת את כל הפרקים. אפשר לגשת למבחן, אבל מומלץ לסיים קודם את הלומדה.</div>`}
       <div class="row" style="margin-top:.8rem"><button class="btn primary" type="button" id="go">התחלת המבחן</button><button class="btn" type="button" id="back">חזרה</button></div>
     </div>`;
-  document.getElementById("back").addEventListener("click", home);
+  document.getElementById("back").addEventListener("click", courseView);
   document.getElementById("go").addEventListener("click", () => { exam = { qs: buildExam(), ans: [], cur: 0 }; examQ(); });
   toTop();
 }
@@ -2551,7 +2749,7 @@ async function examResult(){
         <span>ענית נכון על ${right} מתוך ${qs.length} שאלות.<br>ציון עובר: ${PASS_PCT}.</span></div>
       ${pass ? `
       <div class="cert" role="img" aria-label="תעודת סיום על שם ${esc(c.name)}">
-        <svg class="cross" viewBox="0 0 30 30" aria-hidden="true"><rect x="0" y="0" width="30" height="30" rx="8" fill="var(--accent)"/><rect x="12" y="6" width="6" height="18" rx="1.5" fill="var(--card)"/><rect x="6" y="12" width="18" height="6" rx="1.5" fill="var(--card)"/></svg>
+        <img class="certlogo" src="logo.png" alt="HMS First Aid Training">
         <h2>תעודת סיום</h2>
         <p>תעודה זו מוענקת ל</p>
         <div class="name">${esc(c.name)}</div>
@@ -2570,7 +2768,7 @@ async function examResult(){
       <div class="row" style="margin-top:1.5rem"><button class="btn primary" type="button" id="retry">מבחן חדש</button><button class="btn" type="button" id="back">חזרה לרשימת הפרקים</button></div>
     </div>`;
   document.getElementById("retry").addEventListener("click", examStart);
-  document.getElementById("back").addEventListener("click", home);
+  document.getElementById("back").addEventListener("click", courseView);
   toTop();
 }
 
@@ -2616,7 +2814,7 @@ async function adminHome(note){
     const rows = adminData.filter(s => s.course === course), total = chaptersFor(course).length;
     return { all: rows.length, reg: rows.filter(s => s.registered_at).length,
              done: rows.filter(s => chaptersFor(course).every(c => (s.progress || []).includes(c.id))).length,
-             passed: rows.filter(s => s.exam_passed).length, total };
+             passed: rows.filter(s => s.exam_passed).length, completed: rows.filter(s => s.completed_at).length, total };
   };
   app.innerHTML = `
     <div class="admin">
@@ -2625,7 +2823,7 @@ async function adminHome(note){
       ${note ? `<div class="msg ok">${esc(note)}</div>` : ""}
       <div class="stats">${[22, 28, 44].map(cn => { const s = stat(cn); return `
         <div class="statc"><b>קורס ${cn} שעות</b><span>${esc(COURSE_NAME[cn])} · ${s.total} פרקים</span>
-          <dl><div><dt>ברשימה</dt><dd>${s.all}</dd></div><div><dt>נרשמו</dt><dd>${s.reg}</dd></div><div><dt>סיימו פרקים</dt><dd>${s.done}</dd></div><div><dt>עברו מבחן</dt><dd>${s.passed}</dd></div></dl>
+          <dl><div><dt>ברשימה</dt><dd>${s.all}</dd></div><div><dt>נרשמו</dt><dd>${s.reg}</dd></div><div><dt>סיימו פרקים</dt><dd>${s.done}</dd></div><div><dt>עברו מבחן</dt><dd>${s.passed}</dd></div><div><dt>סיימו קורס</dt><dd>${s.completed}</dd></div></dl>
           <button class="btn small" type="button" data-prev="${cn}">תצוגה מקדימה</button></div>`; }).join("")}</div>
 
       <section class="sec"><h2>הוספת משתתפים</h2>
@@ -2641,7 +2839,7 @@ async function adminHome(note){
       <section class="sec"><h2>משתתפים (${adminData.length})</h2>
         <div class="row filt"><input id="fq" type="search" placeholder="חיפוש לפי ת.ז., שם או טלפון" aria-label="חיפוש" value="${esc(adminFilter.q)}">
           <select id="fc" aria-label="סינון לפי קורס"><option value="">כל הקורסים</option><option value="22">22 שעות</option><option value="28">28 שעות</option><option value="44">44 שעות</option></select></div>
-        <div class="tablewrap"><table class="stable"><thead><tr><th>ת.ז.</th><th>קורס</th><th>שם</th><th>טלפון</th><th>אימייל</th><th>נרשם</th><th>פרקים</th><th>מבחן</th><th>כניסה אחרונה</th><th>פעולות</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <div class="tablewrap"><table class="stable"><thead><tr><th>ת.ז.</th><th>קורס</th><th>שם</th><th>טלפון</th><th>אימייל</th><th>נרשם</th><th>פרקים</th><th>מבחן</th><th>סיים קורס</th><th>כניסה אחרונה</th><th>פעולות</th></tr></thead><tbody id="tb"></tbody></table></div>
         <p class="wlead" id="cnt"></p>
       </section>
 
@@ -2702,11 +2900,12 @@ function drawRows(){
       <td>${fmtDate(s.registered_at)}</td>
       <td class="mono">${done}/${total}</td>
       <td>${s.exam_best != null ? `${s.exam_best} ${s.exam_passed ? `<span class="tag ok">עבר</span>` : `<span class="tag">לא עבר</span>`}<br><span class="muted">${s.exam_attempts === 1 ? "ניסיון אחד" : `${s.exam_attempts} ניסיונות`}</span>` : `<span class="muted">—</span>`}</td>
+      <td>${s.completed_at ? `<span class="tag done">סיים ${fmtDate(s.completed_at)}</span><br><button class="chip" data-done="0">ביטול</button>` : `<button class="chip" data-done="1">סימון סיום</button>`}</td>
       <td>${fmtDate(s.last_login, true)}</td>
       <td class="acts">${s.locked ? `<button class="chip" data-act="unlock">שחרור חסימה</button>` : ""}
         ${s.registered_at ? `<button class="chip" data-act="reset_registration">איפוס הרשמה</button>` : ""}
         <button class="chip danger" data-act="remove">מחיקה</button></td></tr>`;
-  }).join("") || `<tr><td colspan="10" class="muted">אין משתתפים להצגה.</td></tr>`;
+  }).join("") || `<tr><td colspan="11" class="muted">אין משתתפים להצגה.</td></tr>`;
   document.getElementById("cnt").textContent = rows.length !== adminData.length ? `מוצגים ${rows.length} מתוך ${adminData.length}` : "";
   tb.querySelectorAll("tr[data-tz]").forEach(tr => {
     const tz = tr.dataset.tz;
@@ -2714,6 +2913,13 @@ function drawRows(){
       try { await admin("set_course", { tz, course: +e.target.value }); const s = adminData.find(x => x.tz === tz); s.course = +e.target.value; drawRows(); }
       catch (err) { if (err.message !== "auth") e.target.closest("td").insertAdjacentHTML("beforeend", `<span class="tag bad">שגיאה</span>`); }
     });
+    tr.querySelectorAll("[data-done]").forEach(b => b.addEventListener("click", async () => {
+      const done = b.dataset.done === "1";
+      if (!done && !b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "לחצו שוב לביטול"; return; }
+      b.disabled = true;
+      try { await admin("set_completed", { tz, done }); adminHome(done ? `${tz} סומן כמי שסיים את הקורס. ההעשרות נפתחו לו.` : `סימון הסיום של ${tz} בוטל.`); }
+      catch (e) { b.disabled = false; }
+    }));
     tr.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
       const act = b.dataset.act;
       if ((act === "remove" || act === "reset_registration") && !b.dataset.armed){
@@ -2731,12 +2937,12 @@ function drawRows(){
 function exportCsv(){
   const cell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
   const txt = (v) => v ? `="${String(v).replace(/"/g, "")}"` : "";
-  const head = ["ת.ז.", "קורס (שעות)", "שם מלא", "טלפון", "אימייל", "תאריך הרשמה", "פרקים שהושלמו", "סה\"כ פרקים", "ציון מבחן גבוה", "ניסיונות מבחן", "עבר מבחן", "תאריך מעבר", "כניסה אחרונה"];
+  const head = ["ת.ז.", "קורס (שעות)", "שם מלא", "טלפון", "אימייל", "תאריך הרשמה", "פרקים שהושלמו", "סה\"כ פרקים", "ציון מבחן גבוה", "ניסיונות מבחן", "עבר מבחן", "תאריך מעבר", "סיים קורס", "כניסה אחרונה"];
   const lines = [head.map(cell).join(",")].concat(adminData.map(s => {
     const list = chaptersFor(s.course);
     return [txt(s.tz), s.course, cell(s.name), txt(s.phone), cell(s.email), cell(fmtDate(s.registered_at)),
       list.filter(c => (s.progress || []).includes(c.id)).length, list.length, s.exam_best == null ? "" : s.exam_best,
-      s.exam_attempts || 0, s.exam_passed ? "כן" : "לא", cell(fmtDate(s.exam_passed_at)), cell(fmtDate(s.last_login, true))].join(",");
+      s.exam_attempts || 0, s.exam_passed ? "כן" : "לא", cell(fmtDate(s.exam_passed_at)), cell(s.completed_at ? fmtDate(s.completed_at) : "לא"), cell(fmtDate(s.last_login, true))].join(",");
   }));
   const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
@@ -2833,7 +3039,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261205154659";
+const APP_VERSION = "20261205155706";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
@@ -2858,7 +3064,7 @@ window.addEventListener("online", checkUpdate);
 setInterval(checkUpdate, 15 * 60 * 1000);
 // עדכון שממתין מוחל במעבר המסך הבא (חזרה לרשימה, פרק חדש וכו')
 const _navWrap = (fn) => function(){ if (updateReady && safeToReload()) { doReload(); return; } return fn.apply(this, arguments); };
-home = _navWrap(home); chapter = _navWrap(chapter); examStart = _navWrap(examStart);
+home = _navWrap(home); courseView = _navWrap(courseView); chapter = _navWrap(chapter); examStart = _navWrap(examStart); enrichView = _navWrap(enrichView);
 
 /* =================== הפעלה =================== */
 async function boot(){
