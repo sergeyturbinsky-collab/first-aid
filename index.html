@@ -410,6 +410,32 @@ details.sec summary{cursor:pointer;font-weight:700}
 .dlgback h3{margin:0 0 .4rem;font-size:1.2rem}
 .dlgback .row2{display:flex;gap:.7rem}.dlgback .row2 .field{flex:1}
 .dlgback small{color:var(--muted);font-weight:400}
+/* קבוצות בניהול */
+.gtabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.gtab{font:inherit;text-align:start;display:flex;flex-direction:column;gap:.1rem;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:.55rem .85rem;cursor:pointer;color:var(--ink);min-width:11rem;position:relative}
+.gtab b{font-size:1rem}.gtab span{font-size:.8rem;color:var(--muted)}
+.gtab.on{border-color:var(--accent);background:var(--accent-soft)}
+.gtab.add{border-style:dashed}
+.gtab .tag{position:absolute;top:-.55rem;inset-inline-end:.5rem}
+.gstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.4rem;margin:.8rem 0 0}
+.gstats dt{font-size:.75rem;color:var(--muted)}.gstats dd{margin:0;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.gform .grow{flex:1 1 16rem}
+.fxbox.open{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-bg)}
+.stable .fxc .chip{font-size:.8rem;padding:.15rem .55rem;margin-top:.2rem}
+/* מבחן סופי אצל החניך */
+.fxrules{margin:.4rem 0 1rem;padding-inline-start:1.2rem;line-height:1.6}
+.fxrules li{margin:.25rem 0}
+.fxbanner{background:var(--bad-bg);color:var(--bad);font-weight:700;border-radius:10px;padding:.35rem .7rem;margin-bottom:.7rem;font-size:.9rem;text-align:center}
+body.fxmode #homeBtn{pointer-events:none}
+body.fxmode #meter .btn{display:none}
+.hubtile.fxlocked{border-color:var(--bad)}
+.certcard{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start;background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:14px;padding:.9rem 1rem;margin:0 0 .9rem}
+.certcard b{font-size:1.1rem;color:var(--ok)}
+.certov{position:fixed;inset:0;z-index:200;background:rgba(10,20,30,.82);display:flex;flex-direction:column;align-items:center;padding:.6rem}
+.certbar{display:flex;gap:.5rem;justify-content:center;margin-bottom:.5rem}
+.certfit{flex:1;width:100%;position:relative;overflow:hidden;display:flex;justify-content:center}
+.certfit iframe{width:794px;height:1123px;border:0;background:#d6ecfb;transform-origin:top center;flex:none}
+.certnote{color:#fff;font-size:.8rem;margin:.3rem 0 0;text-align:center}
 /* שפות */
 .langbar{display:flex;justify-content:center;gap:.4rem;margin:0 0 .9rem;flex-wrap:wrap}
 .langbtn{font:inherit;font-size:.92rem;padding:.3rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -442,7 +468,7 @@ body{overflow-wrap:break-word}
 // ניהול ותעודות נשארים תמיד בעברית.
 const LANGS = { he: { dir: "rtl", name: "עברית" }, en: { dir: "ltr", name: "English" }, ru: { dir: "ltr", name: "Русский" } };
 const LANG = (() => {
-  if (location.hash === "#admin") return "he";
+  if (location.hash === "#admin" || window.ADMIN_APP) return "he";
   try { const l = localStorage.getItem("fa-lang"); return LANGS[l] ? l : "he"; } catch (e) { return "he"; }
 })();
 const I18N = { ch: {}, wd: {}, ui: {}, enrich: {} };
@@ -4576,6 +4602,89 @@ TRUI("ru", {
 "מגישי עזרה ראשונה (מע\"ר)": "Специалисты по оказанию первой помощи"
 });
 
+TRUI("en", {
+"התעודה שלך הונפקה": "Your certificate has been issued",
+"הונפקה ב-{d} · בתוקף עד {v}": "Issued on {d} · valid until {v}",
+"הצגת התעודה": "View certificate",
+"את התעודה תקבלו מהמדריך.": "You will receive the certificate from your instructor.",
+"הוגש. ציון: {s}": "Submitted. Score: {s}",
+"המבחן ננעל. פנו למדריך.": "The exam is locked. Contact your instructor.",
+"המדריך פתח מחדש. אפשר להמשיך.": "Your instructor reopened it. You can continue.",
+"פתוח עכשיו. היכנסו עם הסיסמה מהמדריך.": "Open now. Enter with the password from your instructor.",
+"ייפתח ביום המבחן, בכיתה, עם סיסמה מהמדריך": "Opens on exam day, in class, with a password from your instructor",
+"מבחן סופי בכיתה": "Final exam in class",
+"{n} שאלות אמריקאיות מכל הפרקים של הקורס. התשובות יוצגו רק בסוף. ציון עובר: {p}. הציון נשמר אצל המדריך.": "{n} multiple-choice questions from all the chapters of the course. The answers are shown only at the end. Pass mark: {p}. The score is saved for the instructor.",
+"עברת את המבחן העיוני": "You passed the theory exam",
+"הציון נשמר אצל המדריך. את התעודה מנפיק המדריך אחרי השלמת כל דרישות הקורס.": "The score is saved for the instructor. The instructor issues the certificate after all the course requirements are completed.",
+"{n} שאלות אמריקאיות. ציון עובר: {p}.": "{n} multiple-choice questions. Pass mark: {p}.",
+"מרגע ההתחלה אסור לצאת מהאפליקציה.": "From the moment you start, you must not leave the app.",
+"מעבר לאפליקציה אחרת, למסך הבית או לדפדפן, נעילת המסך או מענה לשיחה ינעלו את המבחן, ורק המדריך יוכל לפתוח אותו מחדש.": "Switching to another app, the home screen or the browser, locking the screen or answering a call will lock the exam, and only the instructor can reopen it.",
+"לפני שמתחילים: העבירו את הטלפון למצב \"נא לא להפריע\" וודאו שהסוללה טעונה.": "Before you start: put your phone on \"Do Not Disturb\" and make sure the battery is charged.",
+"התשובות נשמרות תוך כדי. אם המבחן ננעל והמדריך פותח אותו מחדש, ממשיכים מאותה נקודה.": "Your answers are saved as you go. If the exam is locked and the instructor reopens it, you continue from the same point.",
+"המדריך פתח את המבחן מחדש. ממשיכים מאותה נקודה.": "The instructor has reopened the exam. You continue from the same point.",
+"המשך המבחן": "Continue the exam",
+"המבחן הסופי נעשה בכיתה, ביום המבחן. הוא ייפתח כשהמדריך ימסור את הסיסמה.": "The final exam takes place in class, on exam day. It opens when the instructor gives you the password.",
+"בדיקה שוב": "Check again",
+"סיסמת המבחן (מהמדריך)": "Exam password (from the instructor)",
+"הקלידו את הסיסמה שהמדריך מסר.": "Type the password the instructor gave you.",
+"הסיסמה שגויה. בדקו עם המדריך.": "The password is wrong. Check with the instructor.",
+"מבחן סופי · אסור לצאת מהאפליקציה": "Final exam · Do not leave the app",
+"כן, להגיש": "Yes, submit",
+"להגיש את המבחן? אחרי ההגשה אי אפשר לשנות תשובות.": "Submit the exam? After submitting you cannot change your answers.",
+"ההגשה לא הצליחה בגלל בעיית חיבור. אל תצאו מהאפליקציה, בדקו את החיבור ולחצו שוב על הגשה.": "Submitting failed because of a connection problem. Do not leave the app, check the connection and tap submit again.",
+"המבחן ננעל": "The exam is locked",
+"יצאת מהאפליקציה באמצע המבחן, ולכן הוא ננעל. פנו למדריך כדי שיפתח אותו מחדש. התשובות שכבר סימנת נשמרו.": "You left the app during the exam, so it was locked. Ask the instructor to reopen it. The answers you already marked are saved.",
+"המדריך פתח מחדש: המשך": "The instructor reopened it: continue",
+"המבחן הסופי הוגש": "The final exam has been submitted",
+"הגעת לציון העובר.": "You reached the pass mark.",
+"לא הגעת לציון העובר.": "You did not reach the pass mark.",
+"שמירה כ-PDF / הדפסה": "Save as PDF / print",
+"סגירה": "Close",
+"התעודה שלי": "My certificate",
+"אם לא נפתח חלון הדפסה, צלמו את המסך.": "If no print window opens, take a screenshot."
+});
+TRUI("ru", {
+"התעודה שלך הונפקה": "Ваш сертификат выдан",
+"הונפקה ב-{d} · בתוקף עד {v}": "Выдан {d} · действителен до {v}",
+"הצגת התעודה": "Показать сертификат",
+"את התעודה תקבלו מהמדריך.": "Сертификат вы получите у инструктора.",
+"הוגש. ציון: {s}": "Сдано. Результат: {s}",
+"המבחן ננעל. פנו למדריך.": "Экзамен заблокирован. Обратитесь к инструктору.",
+"המדריך פתח מחדש. אפשר להמשיך.": "Инструктор открыл заново. Можно продолжать.",
+"פתוח עכשיו. היכנסו עם הסיסמה מהמדריך.": "Открыт сейчас. Войдите с паролем от инструктора.",
+"ייפתח ביום המבחן, בכיתה, עם סיסמה מהמדריך": "Откроется в день экзамена, в классе, с паролем от инструктора",
+"מבחן סופי בכיתה": "Итоговый экзамен в классе",
+"{n} שאלות אמריקאיות מכל הפרקים של הקורס. התשובות יוצגו רק בסוף. ציון עובר: {p}. הציון נשמר אצל המדריך.": "Тестовые вопросы из всех глав курса: {n}. Ответы показываются только в конце. Проходной балл: {p}. Результат сохраняется у инструктора.",
+"עברת את המבחן העיוני": "Теоретический экзамен сдан",
+"הציון נשמר אצל המדריך. את התעודה מנפיק המדריך אחרי השלמת כל דרישות הקורס.": "Результат сохранён у инструктора. Сертификат выдаёт инструктор после выполнения всех требований курса.",
+"{n} שאלות אמריקאיות. ציון עובר: {p}.": "Тестовых вопросов: {n}. Проходной балл: {p}.",
+"מרגע ההתחלה אסור לצאת מהאפליקציה.": "С момента начала выходить из приложения нельзя.",
+"מעבר לאפליקציה אחרת, למסך הבית או לדפדפן, נעילת המסך או מענה לשיחה ינעלו את המבחן, ורק המדריך יוכל לפתוח אותו מחדש.": "Переход в другое приложение, на главный экран или в браузер, блокировка экрана или ответ на звонок заблокируют экзамен, и открыть его снова сможет только инструктор.",
+"לפני שמתחילים: העבירו את הטלפון למצב \"נא לא להפריע\" וודאו שהסוללה טעונה.": "Перед началом: включите на телефоне режим «Не беспокоить» и проверьте, что батарея заряжена.",
+"התשובות נשמרות תוך כדי. אם המבחן ננעל והמדריך פותח אותו מחדש, ממשיכים מאותה נקודה.": "Ответы сохраняются по ходу. Если экзамен заблокирован и инструктор открыл его снова, вы продолжаете с того же места.",
+"המדריך פתח את המבחן מחדש. ממשיכים מאותה נקודה.": "Инструктор открыл экзамен заново. Продолжайте с того же места.",
+"המשך המבחן": "Продолжить экзамен",
+"המבחן הסופי נעשה בכיתה, ביום המבחן. הוא ייפתח כשהמדריך ימסור את הסיסמה.": "Итоговый экзамен проходит в классе, в день экзамена. Он откроется, когда инструктор сообщит пароль.",
+"בדיקה שוב": "Проверить снова",
+"סיסמת המבחן (מהמדריך)": "Пароль экзамена (от инструктора)",
+"הקלידו את הסיסמה שהמדריך מסר.": "Введите пароль, который сообщил инструктор.",
+"הסיסמה שגויה. בדקו עם המדריך.": "Пароль неверный. Уточните у инструктора.",
+"מבחן סופי · אסור לצאת מהאפליקציה": "Итоговый экзамен · Не выходите из приложения",
+"כן, להגיש": "Да, сдать",
+"להגיש את המבחן? אחרי ההגשה אי אפשר לשנות תשובות.": "Сдать экзамен? После сдачи изменить ответы нельзя.",
+"ההגשה לא הצליחה בגלל בעיית חיבור. אל תצאו מהאפליקציה, בדקו את החיבור ולחצו שוב על הגשה.": "Не удалось сдать из-за проблемы со связью. Не выходите из приложения, проверьте подключение и нажмите «Сдать» ещё раз.",
+"המבחן ננעל": "Экзамен заблокирован",
+"יצאת מהאפליקציה באמצע המבחן, ולכן הוא ננעל. פנו למדריך כדי שיפתח אותו מחדש. התשובות שכבר סימנת נשמרו.": "Вы вышли из приложения во время экзамена, поэтому он заблокирован. Попросите инструктора открыть его заново. Уже отмеченные ответы сохранены.",
+"המדריך פתח מחדש: המשך": "Инструктор открыл заново: продолжить",
+"המבחן הסופי הוגש": "Итоговый экзамен сдан",
+"הגעת לציון העובר.": "Вы набрали проходной балл.",
+"לא הגעת לציון העובר.": "Вы не набрали проходной балл.",
+"שמירה כ-PDF / הדפסה": "Сохранить в PDF / печать",
+"סגירה": "Закрыть",
+"התעודה שלי": "Мой сертификат",
+"אם לא נפתח חלון הדפסה, צלמו את המסך.": "Если окно печати не открылось, сделайте снимок экрана."
+});
+
 /* ================= תעודת סיום קורס: נבנית בדף הניהול ומודפסת / נשמרת כ-PDF ================= */
 function certDoc(d){
   const e = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -4754,6 +4863,7 @@ const isOpen = (list, i) => !!preview || i === 0 || passed(list[i - 1].id) || pa
 function setSession(token, r){
   S = { token, course: r.course, name: r.name, email: r.email, phone: r.phone, progress: r.progress || [],
         exam_best: r.exam_best, exam_passed: r.exam_passed, exam_attempts: r.exam_attempts, completed: !!r.completed };
+  updateS(r);
   ls.set("fa-token", token);
 }
 function sessionExpired(){ S = null; ls.set("fa-token", null); loginView(T("פג תוקף הכניסה. היכנסו שוב עם מספר תעודת הזהות.")); }
@@ -4782,7 +4892,7 @@ function renderTop(){
   const ep = document.getElementById("exitPreview");
   ep && ep.addEventListener("click", () => { preview = null; document.body.classList.remove("instructor"); adminHome(); });
 }
-function goHome(){ if (S || preview) home(); else if (adminPin) adminHome(); else if (location.hash !== "#admin" && !isStandalone()) installView(); else loginView(); }
+function goHome(){ if (fx && fx.active) return; if (S || preview) home(); else if (adminPin) adminHome(); else if (window.ADMIN_APP) adminLogin(); else if (location.hash !== "#admin" && !isStandalone()) installView(); else loginView(); }
 
 function loading(t){ cleanupWidgets(); app.innerHTML = `<div class="wrap"><p class="loading">${esc(t || T("טוען..."))}</p></div>`; }
 
@@ -4943,27 +5053,45 @@ function home(welcome){
     <div class="hubhead"><img class="hublogo" src="logo.png" alt="HMS First Aid Training">
       <h1>${preview ? T("לומדת עזרה ראשונה") : T("שלום, {n}", { n: `<bdi>${esc(String(c.name || "").split(" ")[0])}</bdi>` })}</h1>
       <p>${T("קורס עזרה ראשונה בהיקף {h} שעות: {name}", { h: c.course, name: esc(courseNm(c.course)) })}</p></div>
+    ${preview ? "" : certCard()}
     ${sosButton()}
     <button class="hubtile" type="button" id="toCourse"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5zM8 7v2h8V7z"/></svg></span>
       <span class="tt"><b>${T("הקורס שלי")}</b><span>${T("{a} מתוך {b} פרקים", { a: done, b: list.length })}${examTxt}</span></span><span class="go" aria-hidden="true">${GO}</span></button>
     <button class="hubtile ${open ? "" : "locked"}" type="button" id="toEnrich" ${open ? "" : 'aria-disabled="true"'}><span class="ti" aria-hidden="true">${open ? `<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>` : `<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>`}</span>
       <span class="tt"><b>${T("העשרות")}</b><span>${open ? T("{n} נושאים להעמקה אחרי הקורס", { n: ENRICH.length }) : T("ייפתח אחרי סיום הקורס, כולל החלק המעשי")}</span></span>${open ? `<span class="go" aria-hidden="true">${GO}</span>` : ""}</button>
+    ${preview ? "" : fxTile()}
     <div id="hubmsg" aria-live="polite"></div>
   </div>`;
   bindSos(app);
   document.getElementById("toCourse").addEventListener("click", courseView);
+  const fxb = document.getElementById("toFx"); fxb && fxb.addEventListener("click", fxView);
+  const cvb = document.getElementById("toCert"); cvb && cvb.addEventListener("click", certView);
   document.getElementById("toEnrich").addEventListener("click", () => {
     if (enrichOpen()) return enrichView();
     document.getElementById("hubmsg").innerHTML = `<div class="msg info">${T("ההעשרות נפתחות אחרי שהמדריך מאשר שסיימת את הקורס, כולל החלק המעשי. אחרי האישור הן ייפתחו כאן אוטומטית.")}</div>`;
   });
   toTop();
-  // אם המדריך סימן סיום בזמן שהאפליקציה פתוחה: מרעננים את הסטטוס ברקע
-  if (!preview && S && !S.completed){
-    const tok = S.token;
+  // אם המדריך סימן סיום, הנפיק תעודה או פתח את המבחן בזמן שהאפליקציה פתוחה: מרעננים את הסטטוס ברקע
+  if (!preview && S){
+    const tok = S.token, sig = hubSig();
     rpc("lomda_me", { p_token: tok }).then(r => {
-      if (r && r.status === "ok" && r.completed && S && S.token === tok){ S.completed = true; if (document.getElementById("toEnrich")) home(); }
+      if (r && r.status === "ok" && S && S.token === tok){ updateS(r); if (hubSig() !== sig && document.getElementById("toEnrich")) home(); }
     }).catch(() => {});
   }
+}
+const hubSig = () => S ? [S.completed, S.fx_open, S.fx_status, S.fx_score, S.cert_issued_on, !!S.cert].join("|") : "";
+function certCard(){
+  if (!S || !S.cert_issued_on) return "";
+  return `<div class="certcard"><b>${T("התעודה שלך הונפקה")}</b>
+    <span>${T("הונפקה ב-{d} · בתוקף עד {v}", { d: ilDate(S.cert_issued_on), v: ilDate(validUntil(S.cert_issued_on)) })}</span>
+    ${S.cert ? `<button class="btn small primary" type="button" id="toCert">${T("הצגת התעודה")}</button>` : `<span class="muted">${T("את התעודה תקבלו מהמדריך.")}</span>`}</div>`;
+}
+function fxTile(){
+  const st = S.fx_status || "none";
+  const sub = st === "done" ? T("הוגש. ציון: {s}", { s: S.fx_score }) : st === "locked" ? T("המבחן ננעל. פנו למדריך.") : st === "reopened" ? T("המדריך פתח מחדש. אפשר להמשיך.") :
+    S.fx_open ? T("פתוח עכשיו. היכנסו עם הסיסמה מהמדריך.") : T("ייפתח ביום המבחן, בכיתה, עם סיסמה מהמדריך");
+  return `<button class="hubtile ${st === "locked" ? "fxlocked" : ""}" type="button" id="toFx"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M9 2h6v2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3zm0 4v1h6V6zm-1 6v2h8v-2zm0 4v2h5v-2z"/></svg></span>
+      <span class="tt"><b>${T("מבחן סופי בכיתה")}</b><span>${sub}</span></span><span class="go" aria-hidden="true">${GO}</span></button>`;
 }
 
 /* =================== העשרות =================== */
@@ -5144,7 +5272,7 @@ function examStart(){
   app.innerHTML = `
     <div class="wrap">
       <div class="chhead"><div class="crumb">${T("מבחן מסכם")}</div><h1>${T("מבחן מסכם: קורס {h} שעות", { h: ctx().course })}</h1>
-      <p>${T("{n} שאלות אמריקאיות מכל הפרקים של הקורס. התשובות יוצגו רק בסוף. ציון עובר: {p}. מי שעובר מקבל תעודה, והציון נשמר אצל המדריך.", { n: EXAM_SIZE, p: PASS_PCT })}</p></div>
+      <p>${T("{n} שאלות אמריקאיות מכל הפרקים של הקורס. התשובות יוצגו רק בסוף. ציון עובר: {p}. הציון נשמר אצל המדריך.", { n: EXAM_SIZE, p: PASS_PCT })}</p></div>
       ${doneAll ? "" : `<div class="msg info">${T("עדיין לא סיימת את כל הפרקים. אפשר לגשת למבחן, אבל מומלץ לסיים קודם את הלומדה.")}</div>`}
       <div class="row" style="margin-top:.8rem"><button class="btn primary" type="button" id="go">${T("התחלת המבחן")}</button><button class="btn" type="button" id="back">${T("חזרה")}</button></div>
     </div>`;
@@ -5213,22 +5341,12 @@ async function examResult(){
   renderTop();
   app.innerHTML = `
     <div class="wrap">
-      <div class="chhead"><div class="crumb">${T("תוצאות המבחן")}</div><h1>${pass ? T("עברת את המבחן") : T("הפעם זה לא הספיק")}</h1></div>
+      <div class="chhead"><div class="crumb">${T("תוצאות המבחן")}</div><h1>${pass ? T("עברת את המבחן העיוני") : T("הפעם זה לא הספיק")}</h1></div>
       ${saveNote ? `<div class="msg bad">${esc(saveNote)}</div>` : ""}
       <div class="score"><span class="big ${pass ? "pass" : "fail"}">${score}</span>
         <span>${T("ענית נכון על {a} מתוך {b} שאלות.", { a: right, b: qs.length })}<br>${T("ציון עובר: {p}.", { p: PASS_PCT })}</span></div>
       ${pass ? `
-      <div class="cert" dir="rtl" lang="he" role="img" aria-label="תעודת סיום על שם ${esc(c.name)}">
-        <img class="certlogo" src="logo.png" alt="HMS First Aid Training">
-        <h2>תעודת סיום</h2>
-        <p>תעודה זו מוענקת ל</p>
-        <div class="name">${esc(c.name)}</div>
-        <p>על השלמת החלק העיוני המקוון של קורס עזרה ראשונה</p>
-        <p><b>בהיקף ${c.course} שעות</b>: ${esc(COURSE_NAME[c.course])}</p>
-        <p>ועל מעבר המבחן המסכם בציון <b>${score}</b></p>
-        <div class="meta">${date}</div>
-      </div>
-      <p style="color:var(--muted);font-size:.92rem">${T("כדי לשמור את התעודה, צלמו את המסך. הציון נשמר גם אצל המדריך.")}${LANG !== "he" ? " " + T("התעודה מונפקת בעברית.") : ""}</p>` : `
+      <p class="wlead">${T("הציון נשמר אצל המדריך. את התעודה מנפיק המדריך אחרי השלמת כל דרישות הקורס.")}</p>` : `
       <div class="msg bad">${T("כדי לעבור צריך {p} לפחות. עברו על ההסברים למטה, חזרו לפרקים הרלוונטיים ונסו שוב. בכל ניסיון השאלות משתנות.", { p: PASS_PCT })}</div>`}
       ${wrong.length ? `<h2 style="margin:1.5rem 0 .6rem">${T("שאלות שטעית בהן ({n})", { n: wrong.length })}</h2>
       <div class="review">${wrong.map(x => `<div><b>${esc(x.q.q)}</b>
@@ -5240,6 +5358,256 @@ async function examResult(){
   document.getElementById("retry").addEventListener("click", examStart);
   document.getElementById("back").addEventListener("click", courseView);
   toTop();
+}
+
+/* =================== מבחן סופי בכיתה: נפתח בסיסמה, וננעל ביציאה מהאפליקציה =================== */
+const FX_SIZE = 30;
+let fx = null;        // { token, qs: [{k, o}], ans: {}, cur, active, lockPending }
+let fxWake = null;    // השארת המסך דלוק בזמן המבחן
+function fxQ(k){ const [id, t, i] = String(k).split(":"); const c = CHAPTERS.find(x => x.id === id); if (!c) return null; return ((t === "x" ? c.extra : c.quiz) || [])[+i] || null; }
+// השאלה כפי שהיא מוצגת: האפשרויות בסדר שנשמר בשרת, ואיזו מהן נכונה
+function fxShow(item){
+  const q = item && fxQ(item.k); if (!q) return null;
+  const ord = Array.isArray(item.o) && item.o.length === q.o.length ? item.o : q.o.map((_, i) => i);
+  return { q: q.q, o: ord.map(i => q.o[i]), ans: ord.indexOf(0) };
+}
+function fxPick(){
+  const list = track(), per = Math.max(1, Math.floor(FX_SIZE / list.length));
+  const keys = (c) => c.quiz.map((_, i) => `${c.id}:q:${i}`).concat((c.extra || []).map((_, i) => `${c.id}:x:${i}`));
+  const picked = [], rest = [];
+  list.forEach(c => { const pool = shuffle(keys(c)); picked.push(...pool.slice(0, per)); rest.push(...pool.slice(per)); });
+  const all = picked.concat(shuffle(rest).slice(0, Math.max(0, FX_SIZE - picked.length)));
+  return shuffle(all).slice(0, FX_SIZE).map(k => ({ k, o: shuffle(fxQ(k).o.map((_, i) => i)) }));
+}
+function updateS(r){
+  if (!S || !r) return;
+  Object.assign(S, { completed: !!r.completed, group: r.group, fx_open: !!r.fx_open, fx_status: r.fx_status || "none", fx_score: r.fx_score, fx_passed: r.fx_passed,
+    cert_issued_on: r.cert_issued_on || null, cert: r.cert || null, tz: r.tz || S.tz, exam_best: r.exam_best, exam_passed: r.exam_passed });
+  // המבחן רשום כפתוח בשרת אבל לא פתוח באפליקציה: כלומר יצאו ממנו (סגירה או טעינה מחדש). נועלים.
+  if (S.fx_status === "active" && !(fx && fx.active)){
+    S.fx_status = "locked";
+    rpc("lomda_fx_lock", { p_token: S.token, p_fx: null }).catch(() => {});
+  }
+}
+
+function fxEndMode(){
+  document.body.classList.remove("fxmode");
+  if (fxWake){ fxWake.release().catch(() => {}); fxWake = null; }
+}
+function fxSendLock(tok){
+  if (!S) return;
+  try {
+    fetch(`${SUPA_URL}/rest/v1/rpc/lomda_fx_lock`, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: SUPA_KEY },
+      body: JSON.stringify({ p_token: S.token, p_fx: tok }) }).then(r => { if (r.ok && fx && fx.token === tok) fx.lockPending = false; }).catch(() => {});
+  } catch (e) {}
+}
+// יציאה מהאפליקציה באמצע המבחן: נועלים מיד, גם בשרת
+function fxLeave(){
+  if (!fx || !fx.active) return;
+  fx.active = false; fx.lockPending = true;
+  fxSendLock(fx.token);
+  if (S) S.fx_status = "locked";
+  fxEndMode();
+  fxLockedScreen();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") fxLeave();
+  else if (fx && fx.lockPending) fxSendLock(fx.token);
+});
+window.addEventListener("pagehide", fxLeave);
+window.addEventListener("blur", () => { if (fx && fx.active) setTimeout(() => { if (fx && fx.active && !document.hasFocus()) fxLeave(); }, 700); });
+window.addEventListener("popstate", () => { if (fx && fx.active) history.pushState({ fx: 1 }, ""); });
+
+const fxRules = () => `<ul class="fxrules">
+    <li>${T("{n} שאלות אמריקאיות. ציון עובר: {p}.", { n: FX_SIZE, p: PASS_PCT })}</li>
+    <li><b>${T("מרגע ההתחלה אסור לצאת מהאפליקציה.")}</b> ${T("מעבר לאפליקציה אחרת, למסך הבית או לדפדפן, נעילת המסך או מענה לשיחה ינעלו את המבחן, ורק המדריך יוכל לפתוח אותו מחדש.")}</li>
+    <li>${T("לפני שמתחילים: העבירו את הטלפון למצב \"נא לא להפריע\" וודאו שהסוללה טעונה.")}</li>
+    <li>${T("התשובות נשמרות תוך כדי. אם המבחן ננעל והמדריך פותח אותו מחדש, ממשיכים מאותה נקודה.")}</li>
+  </ul>`;
+
+async function fxView(){
+  if (!S) return loginView();
+  cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
+  loading();
+  try {
+    const r = await rpc("lomda_me", { p_token: S.token });
+    if (r.status !== "ok") return sessionExpired();
+    updateS(r);
+  } catch (e) {
+    app.innerHTML = `<div class="wrap"><div class="msg bad">${NET_ERR}</div><button class="btn" type="button" id="rl">${T("ניסיון נוסף")}</button></div>`;
+    document.getElementById("rl").addEventListener("click", fxView); return;
+  }
+  const st = S.fx_status;
+  if (st === "active") return fxStart(null);   // המבחן היה פתוח ונטען מחדש: השרת ינעל אותו
+  if (st === "locked") return fxLockedScreen();
+  if (st === "done") return fxDoneScreen();
+  const head = `<div class="chhead"><div class="crumb">${T("מבחן סופי בכיתה")}</div><h1>${T("מבחן סופי בכיתה")}</h1></div>`;
+  let body;
+  if (st === "reopened"){
+    body = `<div class="msg ok">${T("המדריך פתח את המבחן מחדש. ממשיכים מאותה נקודה.")}</div>${fxRules()}
+      <div id="fxm" aria-live="polite"></div>
+      <div class="row"><button class="btn primary" type="button" id="fxgo">${T("המשך המבחן")}</button><button class="btn" type="button" id="back">${T("חזרה")}</button></div>`;
+  } else if (!S.fx_open){
+    body = `<div class="msg info">${T("המבחן הסופי נעשה בכיתה, ביום המבחן. הוא ייפתח כשהמדריך ימסור את הסיסמה.")}</div>
+      <div class="row"><button class="btn" type="button" id="fxre">${T("בדיקה שוב")}</button><button class="btn" type="button" id="back">${T("חזרה")}</button></div>`;
+  } else {
+    body = `${fxRules()}
+      <form id="fxf" novalidate>
+        <label class="field" for="fxpw">${T("סיסמת המבחן (מהמדריך)")}<input id="fxpw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" dir="ltr" required></label>
+        <div id="fxm" aria-live="polite"></div>
+        <div class="row"><button class="btn primary" type="submit">${T("התחלת המבחן")}</button><button class="btn" type="button" id="back">${T("חזרה")}</button></div>
+      </form>`;
+  }
+  app.innerHTML = `<div class="wrap">${head}${body}</div>`;
+  document.getElementById("back").addEventListener("click", home);
+  const re = document.getElementById("fxre"); re && re.addEventListener("click", fxView);
+  const go = document.getElementById("fxgo"); go && go.addEventListener("click", () => fxStart(null));
+  const f = document.getElementById("fxf");
+  f && f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const pw = document.getElementById("fxpw").value.trim();
+    if (!pw){ document.getElementById("fxm").innerHTML = `<div class="msg bad">${T("הקלידו את הסיסמה שהמדריך מסר.")}</div>`; return; }
+    fxStart(pw);
+  });
+  toTop();
+}
+
+async function fxStart(pw){
+  const m = document.getElementById("fxm");
+  const btns = app.querySelectorAll("button"); btns.forEach(b => b.disabled = true);
+  const qs = S.fx_status === "none" ? fxPick() : null;
+  let r;
+  try { r = await rpc("lomda_fx_start", { p_token: S.token, p_password: pw || null, p_questions: qs }); }
+  catch (e) { btns.forEach(b => b.disabled = false); if (m) m.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; return; }
+  btns.forEach(b => b.disabled = false);
+  if (r.status === "expired") return sessionExpired();
+  if (r.status === "bad_password" || r.status === "need_password"){ if (m) m.innerHTML = `<div class="msg bad">${T("הסיסמה שגויה. בדקו עם המדריך.")}</div>`; return; }
+  if (r.status === "closed"){ S.fx_open = false; return fxView(); }
+  if (r.status === "locked"){ S.fx_status = "locked"; return fxLockedScreen(); }
+  if (r.status === "done"){ S.fx_status = "done"; S.fx_score = r.score; S.fx_passed = r.passed; return fxDoneScreen(); }
+  if (r.status !== "ok"){ if (m) m.innerHTML = `<div class="msg bad">${T("משהו השתבש. נסו שוב.")}</div>`; return; }
+  const items = Array.isArray(r.questions) ? r.questions : [];
+  const ans = r.answers && typeof r.answers === "object" ? r.answers : {};
+  let cur = items.findIndex((_, i) => ans[String(i)] == null); if (cur < 0) cur = 0;
+  fx = { token: r.fx_token, qs: items, ans, cur, active: true, lockPending: false };
+  S.fx_status = "active";
+  document.body.classList.add("fxmode");
+  try { history.pushState({ fx: 1 }, ""); } catch (e) {}
+  try { if (navigator.wakeLock) fxWake = await navigator.wakeLock.request("screen"); } catch (e) { fxWake = null; }
+  fxQView();
+}
+
+function fxQView(){
+  if (!fx || !fx.active) return;
+  const { qs, ans, cur } = fx, q = fxShow(qs[cur]) || { q: "—", o: [], ans: -1 };
+  const answered = qs.filter((_, i) => ans[String(i)] != null).length;
+  app.innerHTML = `
+    <div class="wrap">
+      <div class="examq fxq">
+        <div class="fxbanner">${T("מבחן סופי · אסור לצאת מהאפליקציה")}</div>
+        <div class="qnum">${T("שאלה {a} מתוך {b} · נענו {c}", { a: cur + 1, b: qs.length, c: answered })}</div>
+        <h2 id="qh">${esc(q.q)}</h2>
+        <div role="radiogroup" aria-labelledby="qh">
+          ${q.o.map((o, j) => `<label class="opt"><input type="radio" name="eq" value="${j}" ${ans[String(cur)] === j ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}
+        </div>
+        <div class="row" style="margin-top:1rem">
+          <button class="btn" type="button" id="prev" ${cur === 0 ? "disabled" : ""}>${T("הקודמת")}</button>
+          ${cur < qs.length - 1 ? `<button class="btn primary" type="button" id="next">${T("הבאה")}</button>` : `<button class="btn primary" type="button" id="finish">${T("הגשת המבחן")}</button>`}
+        </div>
+        <div id="emsg" aria-live="polite"></div>
+        <nav class="dots" aria-label="${T("מעבר בין שאלות")}">
+          ${qs.map((_, k) => `<button type="button" data-k="${k}" class="${ans[String(k)] != null ? "ans" : ""} ${k === cur ? "cur" : ""}" aria-label="${T("שאלה {n}", { n: k + 1 })}">${k + 1}</button>`).join("")}
+        </nav>
+      </div>
+    </div>`;
+  app.querySelectorAll('input[name="eq"]').forEach(rb => rb.addEventListener("change", () => {
+    const v = +rb.value; fx.ans[String(cur)] = v;
+    const d = app.querySelector(`.dots [data-k="${cur}"]`); d && d.classList.add("ans");
+    rpc("lomda_fx_answer", { p_token: S.token, p_fx: fx.token, p_idx: cur, p_ans: v }).then(r => {
+      if (fx && fx.active && r && (r.status === "locked" || r.status === "done")){ fx.active = false; S.fx_status = r.status; fxEndMode(); r.status === "done" ? fxDoneScreen() : fxLockedScreen(); }
+    }).catch(() => {});   // אם אין חיבור: כל התשובות נשלחות שוב בהגשה
+  }));
+  const go = (k) => { fx.cur = k; fxQView(); };
+  document.getElementById("prev").addEventListener("click", () => go(cur - 1));
+  const nx = document.getElementById("next"); nx && nx.addEventListener("click", () => go(cur + 1));
+  app.querySelectorAll(".dots [data-k]").forEach(b => b.addEventListener("click", () => go(+b.dataset.k)));
+  const fin = document.getElementById("finish");
+  fin && fin.addEventListener("click", () => {
+    const missing = qs.length - qs.filter((_, i) => fx.ans[String(i)] != null).length;
+    if (!fin.dataset.armed){
+      fin.dataset.armed = "1"; fin.textContent = missing ? T("להגיש בכל זאת") : T("כן, להגיש");
+      document.getElementById("emsg").innerHTML = `<div class="msg info">${missing ? T("לא ענית על {q}. שאלה שלא נענתה נחשבת שגויה. אפשר לחזור לשאלות דרך המספרים למטה.", { q: qcount(missing) }) : T("להגיש את המבחן? אחרי ההגשה אי אפשר לשנות תשובות.")}</div>`;
+      return;
+    }
+    fxSubmit();
+  });
+  toTop();
+}
+
+async function fxSubmit(){
+  if (!fx || !fx.active) return;
+  const { qs, ans } = fx;
+  const right = qs.filter((it, i) => { const s = fxShow(it); return s && ans[String(i)] === s.ans; }).length;
+  const score = qs.length ? Math.round(100 * right / qs.length) : 0;
+  const fin = document.getElementById("finish"); if (fin) fin.disabled = true;
+  let r;
+  try { r = await rpc("lomda_fx_submit", { p_token: S.token, p_fx: fx.token, p_score: score, p_answers: ans }); }
+  catch (e) {
+    if (fin) fin.disabled = false;
+    const em = document.getElementById("emsg"); if (em) em.innerHTML = `<div class="msg bad">${T("ההגשה לא הצליחה בגלל בעיית חיבור. אל תצאו מהאפליקציה, בדקו את החיבור ולחצו שוב על הגשה.")}</div>`;
+    return;
+  }
+  if (r.status === "expired"){ fx.active = false; fxEndMode(); return sessionExpired(); }
+  fx.active = false; fxEndMode();
+  if (r.status === "ok" || r.status === "done"){ S.fx_status = "done"; if (r.status === "ok"){ S.fx_score = r.score; S.fx_passed = r.passed; } return fxDoneScreen(); }
+  S.fx_status = "locked"; fxLockedScreen();
+}
+
+function fxLockedScreen(){
+  cleanupWidgets(); renderTop();
+  app.innerHTML = `<div class="wrap">
+    <div class="chhead"><div class="crumb">${T("מבחן סופי בכיתה")}</div><h1>${T("המבחן ננעל")}</h1></div>
+    <div class="msg bad">${T("יצאת מהאפליקציה באמצע המבחן, ולכן הוא ננעל. פנו למדריך כדי שיפתח אותו מחדש. התשובות שכבר סימנת נשמרו.")}</div>
+    <div class="row"><button class="btn primary" type="button" id="fxre">${T("המדריך פתח מחדש: המשך")}</button><button class="btn" type="button" id="back">${T("חזרה למסך הבית")}</button></div>
+    <div id="fxm" aria-live="polite"></div></div>`;
+  document.getElementById("back").addEventListener("click", home);
+  document.getElementById("fxre").addEventListener("click", fxView);
+  toTop();
+}
+
+function fxDoneScreen(){
+  cleanupWidgets(); renderTop();
+  const pass = !!S.fx_passed;
+  app.innerHTML = `<div class="wrap">
+    <div class="chhead"><div class="crumb">${T("מבחן סופי בכיתה")}</div><h1>${T("המבחן הסופי הוגש")}</h1></div>
+    ${S.fx_score != null ? `<div class="score"><span class="big ${pass ? "pass" : "fail"}">${S.fx_score}</span>
+      <span>${pass ? T("הגעת לציון העובר.") : T("לא הגעת לציון העובר.")}<br>${T("ציון עובר: {p}.", { p: PASS_PCT })}</span></div>` : ""}
+    <p class="wlead">${T("הציון נשמר אצל המדריך. את התעודה מנפיק המדריך אחרי השלמת כל דרישות הקורס.")}</p>
+    <div class="row"><button class="btn" type="button" id="back">${T("חזרה למסך הבית")}</button></div></div>`;
+  document.getElementById("back").addEventListener("click", home);
+  toTop();
+}
+
+/* =================== התעודה של החניך (אחרי שהמדריך הנפיק) =================== */
+function certView(){
+  const c = S && S.cert; if (!c || !S.cert_issued_on) return;
+  let html = certDoc({ name: c.name, tz: c.tz, hours: c.hours, courseName: c.courseName, start: c.start, end: c.end,
+    issued: ilDate(S.cert_issued_on), valid: ilDate(validUntil(S.cert_issued_on)), logoUrl: new URL("logo.png", document.baseURI).href, noBar: true });
+  html = html.replace("</style>", "@media screen{body{padding:0!important;background:#d6ecfb}.page{box-shadow:none!important}}</style>");
+  const old = document.getElementById("certov"); old && old.remove();
+  const wrap = document.createElement("div");
+  wrap.id = "certov"; wrap.className = "certov";
+  wrap.innerHTML = `<div class="certbar"><button class="btn small primary" type="button" id="cvPrint">${T("שמירה כ-PDF / הדפסה")}</button><button class="btn small" type="button" id="cvX">${T("סגירה")}</button></div>
+    <div class="certfit"><iframe title="${T("התעודה שלי")}"></iframe></div>
+    <p class="certnote">${T("אם לא נפתח חלון הדפסה, צלמו את המסך.")}</p>`;
+  document.body.appendChild(wrap);
+  const fr = wrap.querySelector("iframe"), box = wrap.querySelector(".certfit");
+  fr.srcdoc = html;
+  const fit = () => { const s = Math.min(box.clientWidth / 794, box.clientHeight / 1123); fr.style.transform = `scale(${s})`; fr.parentElement.style.setProperty("--fw", (794 * s) + "px"); };
+  fit(); window.addEventListener("resize", fit);
+  const close = () => { window.removeEventListener("resize", fit); wrap.remove(); };
+  document.getElementById("cvX").addEventListener("click", close);
+  document.getElementById("cvPrint").addEventListener("click", () => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) {} });
 }
 
 /* =================== ניהול =================== */
@@ -5271,48 +5639,34 @@ function adminLogin(msg){
   if (saved && !msg) tryPin(saved); else document.getElementById("pin").focus();
 }
 
-let adminData = [], adminFilter = { q: "", course: "" };
+let adminData = [], adminGroups = [], adminFilter = { q: "" }, adminTimer = null;
 const chaptersFor = (course) => CHAPTERS.filter(c => c.tracks.includes(+course));
+const grpById = (id) => adminGroups.find(g => g.id === id);
+const curGroup = () => {
+  const want = +ss.get("fa-grp");
+  return grpById(want) || adminGroups[0] || null;
+};
+const FX_TXT = { none: "לא התחיל", active: "בתהליך", locked: "ננעל", reopened: "נפתח מחדש", done: "הוגש" };
 
 async function adminHome(note){
   cleanupWidgets(); S = null; preview = null; document.body.classList.remove("instructor"); document.body.classList.add("wide"); renderTop();
   loading("טוען את רשימת המשתתפים...");
   let r;
   try { r = await admin("list"); } catch (e) { if (e.message !== "auth") app.innerHTML = `<div class="wrap"><div class="msg bad">${NET_ERR}</div><button class="btn" type="button" id="rl">ניסיון נוסף</button></div>`, document.getElementById("rl").addEventListener("click", () => adminHome()); return; }
-  adminData = r.students || [];
-  const stat = (course) => {
-    const rows = adminData.filter(s => s.course === course), total = chaptersFor(course).length;
-    return { all: rows.length, reg: rows.filter(s => s.registered_at).length,
-             done: rows.filter(s => chaptersFor(course).every(c => (s.progress || []).includes(c.id))).length,
-             passed: rows.filter(s => s.exam_passed).length, completed: rows.filter(s => s.completed_at).length, total };
-  };
+  adminData = r.students || []; adminGroups = r.groups || [];
+  const g = curGroup();
   app.innerHTML = `
     <div class="admin">
       <div class="adhead"><h1>ניהול הלומדה</h1>
-        <div class="row"><button class="btn small" type="button" id="refresh">רענון</button><button class="btn small" type="button" id="csv">ייצוא לאקסל</button><button class="btn small" type="button" id="alogout">יציאה מהניהול</button></div></div>
+        <div class="row"><button class="btn small" type="button" id="refresh">רענון</button><button class="btn small" type="button" id="csv" ${g ? "" : "disabled"}>ייצוא לאקסל</button><button class="btn small" type="button" id="alogout">יציאה מהניהול</button></div></div>
+      ${adminInstallHint()}
       ${note ? `<div class="msg ok">${esc(note)}</div>` : ""}
-      <div class="stats">${[22, 28, 44].map(cn => { const s = stat(cn); return `
-        <div class="statc"><b>קורס ${cn} שעות</b><span>${esc(COURSE_NAME[cn])} · ${s.total} פרקים</span>
-          <dl><div><dt>ברשימה</dt><dd>${s.all}</dd></div><div><dt>נרשמו</dt><dd>${s.reg}</dd></div><div><dt>סיימו פרקים</dt><dd>${s.done}</dd></div><div><dt>עברו מבחן</dt><dd>${s.passed}</dd></div><div><dt>סיימו קורס</dt><dd>${s.completed}</dd></div></dl>
-          <button class="btn small" type="button" data-prev="${cn}">תצוגה מקדימה</button></div>`; }).join("")}</div>
-
-      <section class="sec"><h2>הוספת משתתפים</h2>
-        <form id="addf" novalidate>
-          <label class="field wide" for="tzs">מספרי תעודות זהות (אחד בכל שורה, או מופרדים בפסיק או ברווח)<textarea id="tzs" rows="4" inputmode="numeric"></textarea></label>
-          <div class="row"><label class="field inline" for="acourse">קורס
-            <select id="acourse"><option value="22">22 שעות</option><option value="28">28 שעות</option><option value="44" selected>44 שעות</option></select></label>
-            <button class="btn primary" type="submit">הוספה</button></div>
-          <div id="addmsg" aria-live="polite"></div>
-          <p class="wlead">מספר שכבר קיים ברשימה יעבור לקורס שבחרתם. הפרטים שלו וההתקדמות שלו יישמרו.</p>
-        </form></section>
-
-      <section class="sec"><h2>משתתפים (${adminData.length})</h2>
-        <div class="row filt"><input id="fq" type="search" placeholder="חיפוש לפי ת.ז., שם או טלפון" aria-label="חיפוש" value="${esc(adminFilter.q)}">
-          <select id="fc" aria-label="סינון לפי קורס"><option value="">כל הקורסים</option><option value="22">22 שעות</option><option value="28">28 שעות</option><option value="44">44 שעות</option></select></div>
-        <div class="tablewrap"><table class="stable"><thead><tr><th>ת.ז.</th><th>קורס</th><th>שם</th><th>טלפון</th><th>אימייל</th><th>נרשם</th><th>פרקים</th><th>מבחן</th><th>סיים קורס</th><th>תעודה</th><th>כניסה אחרונה</th><th>פעולות</th></tr></thead><tbody id="tb"></tbody></table></div>
-        <p class="wlead" id="cnt"></p>
-      </section>
-
+      <nav class="gtabs" aria-label="קבוצות">${adminGroups.map(x => {
+        const n = adminData.filter(s => s.group_id === x.id).length, lk = adminData.filter(s => s.group_id === x.id && s.fx_status === "locked").length;
+        return `<button type="button" class="gtab ${g && g.id === x.id ? "on" : ""}" data-g="${x.id}" aria-pressed="${!!(g && g.id === x.id)}"><b>${esc(x.name)}</b><span>${x.course} שעות · ${n} משתתפים${x.fx_open ? " · מבחן פתוח" : ""}</span>${lk ? `<i class="tag bad">${lk} ננעלו</i>` : ""}</button>`;
+      }).join("")}<button type="button" class="gtab add" id="newg"><b>+ קבוצה חדשה</b><span>מחזור, בית ספר או ארגון</span></button></nav>
+      <div id="newgbox"></div>
+      ${g ? groupPanel(g) : `<div class="msg info">עדיין אין קבוצות. לחצו על "קבוצה חדשה" כדי לפתוח את הקבוצה הראשונה.</div>`}
       <details class="sec"><summary>החלפת קוד מנהל</summary>
         <form id="pinf" novalidate class="row" style="margin-top:.6rem">
           <label class="field inline" for="np1">קוד חדש (6-12 ספרות)<input id="np1" type="password" inputmode="numeric" autocomplete="new-password"></label>
@@ -5320,28 +5674,13 @@ async function adminHome(note){
           <button class="btn" type="submit">החלפה</button></form>
         <div id="pinmsg" aria-live="polite"></div></details>
     </div>`;
-  document.getElementById("fc").value = adminFilter.course;
+  bindAdminInstall();
   document.getElementById("refresh").addEventListener("click", () => adminHome());
-  document.getElementById("alogout").addEventListener("click", () => { adminPin = null; ss.set("fa-admin", null); adminLogin(); });
+  document.getElementById("alogout").addEventListener("click", () => { adminPin = null; ss.set("fa-admin", null); stopAdminTimer(); adminLogin(); });
   document.getElementById("csv").addEventListener("click", exportCsv);
-  app.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => { preview = { course: +b.dataset.prev, progress: [] }; document.body.classList.add("instructor"); home(); }));
-  document.getElementById("fq").addEventListener("input", (e) => { adminFilter.q = e.target.value; drawRows(); });
-  document.getElementById("fc").addEventListener("change", (e) => { adminFilter.course = e.target.value; drawRows(); });
-  document.getElementById("addf").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    const raw = document.getElementById("tzs").value, m = document.getElementById("addmsg");
-    const tzs = raw.split(/[\s,;]+/).map(s => s.replace(/\D/g, "")).filter(Boolean);
-    if (!tzs.length){ m.innerHTML = `<div class="msg info">הקלידו לפחות מספר תעודת זהות אחד.</div>`; return; }
-    try {
-      const r = await admin("add", { tzs, course: +document.getElementById("acourse").value });
-      const parts = [];
-      if (r.added) parts.push(`נוספו ${r.added}`);
-      if (r.updated) parts.push(`עודכנו ${r.updated}`);
-      const bad = (r.invalid || []);
-      if (bad.length && !r.added && !r.updated){ m.innerHTML = `<div class="msg bad">מספרים לא תקינים (ספרת ביקורת שגויה): ${bad.map(esc).join(", ")}</div>`; return; }
-      adminHome(parts.join(", ") + (bad.length ? `. מספרים לא תקינים שלא נוספו: ${bad.join(", ")}` : "."));
-    } catch (e) { if (e.message !== "auth") m.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; }
-  });
+  app.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => { ss.set("fa-grp", b.dataset.g); adminFilter.q = ""; adminHome(); }));
+  document.getElementById("newg").addEventListener("click", () => groupForm(null));
+  if (g) bindGroupPanel(g);
   document.getElementById("pinf").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const a = document.getElementById("np1").value.trim(), b = document.getElementById("np2").value.trim(), m = document.getElementById("pinmsg");
@@ -5350,39 +5689,195 @@ async function adminHome(note){
     try { const r = await admin("change_pin", { new_pin: a }); if (r.status === "ok"){ adminPin = a; ss.set("fa-admin", a); m.innerHTML = `<div class="msg ok">הקוד הוחלף. מעכשיו נכנסים לניהול עם הקוד החדש.</div>`; } }
     catch (e) { if (e.message !== "auth") m.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; }
   });
-  drawRows();
+  if (g) drawRows();
+  startAdminTimer();
   toTop();
 }
 
+// פתיחת קבוצה חדשה או עריכת קבוצה קיימת
+function groupForm(g){
+  const box = document.getElementById(g ? "editgbox" : "newgbox");
+  if (!box) return;
+  box.innerHTML = `<form class="sec gform" id="gf" novalidate>
+    <h2>${g ? "עריכת קבוצה" : "קבוצה חדשה"}</h2>
+    <div class="row">
+      <label class="field inline grow" for="gname">שם הקבוצה<input id="gname" type="text" maxlength="80" value="${esc(g ? g.name : "")}" placeholder="לדוגמה: תיכון אורט - דצמבר 2026"></label>
+      <label class="field inline" for="gcourse">היקף הקורס<select id="gcourse">${[22, 28, 44].map(h => `<option value="${h}" ${(g ? g.course : 44) === h ? "selected" : ""}>${h} שעות</option>`).join("")}</select></label>
+    </div>
+    ${g ? `<p class="wlead">שינוי ההיקף מעביר את כל המשתתפים בקבוצה להיקף החדש. ההתקדמות שלהם נשמרת.</p>` : ""}
+    <div id="gmsg" aria-live="polite"></div>
+    <div class="row"><button class="btn primary" type="submit">${g ? "שמירה" : "פתיחת הקבוצה"}</button><button class="btn" type="button" id="gx">ביטול</button></div>
+  </form>`;
+  document.getElementById("gname").focus();
+  document.getElementById("gx").addEventListener("click", () => { box.innerHTML = ""; });
+  document.getElementById("gf").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const name = document.getElementById("gname").value.trim(), course = +document.getElementById("gcourse").value, m = document.getElementById("gmsg");
+    if (!name){ m.innerHTML = `<div class="msg bad">כתבו שם לקבוצה.</div>`; return; }
+    try {
+      const r = await admin(g ? "group_update" : "group_add", g ? { id: g.id, name, course } : { name, course });
+      if (r.status !== "ok"){ m.innerHTML = `<div class="msg bad">לא נשמר (${esc(r.status)}).</div>`; return; }
+      if (!g) ss.set("fa-grp", String(r.id));
+      adminHome(g ? "הקבוצה עודכנה." : `הקבוצה "${name}" נפתחה. עכשיו אפשר להוסיף לה משתתפים.`);
+    } catch (e) { if (e.message !== "auth") m.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; }
+  });
+}
+
+function groupStats(g){
+  const rows = adminData.filter(s => s.group_id === g.id), list = chaptersFor(g.course);
+  const c = (f) => rows.filter(f).length;
+  return { all: rows.length, reg: c(s => s.registered_at), chapters: c(s => list.every(ch => (s.progress || []).includes(ch.id))),
+    theory: c(s => s.exam_passed), fxDone: c(s => s.fx_status === "done"), fxPassed: c(s => s.fx_passed), completed: c(s => s.completed_at),
+    active: c(s => s.fx_status === "active"), locked: c(s => s.fx_status === "locked"), reopened: c(s => s.fx_status === "reopened"), total: list.length };
+}
+function fxSummary(g){
+  const st = groupStats(g);
+  return `<span class="tag">${st.active} בתהליך</span> <span class="tag ${st.locked ? "bad" : ""}">${st.locked} ננעלו</span> <span class="tag">${st.reopened} נפתחו מחדש</span> <span class="tag ok">${st.fxDone} הגישו</span>`;
+}
+
+function groupPanel(g){
+  const st = groupStats(g), empty = st.all === 0;
+  return `<section class="sec gpanel">
+      <div class="adhead"><div><h2 style="margin:0">${esc(g.name)}</h2><span class="muted">${g.course} שעות: ${esc(COURSE_NAME[g.course])} · ${st.total} פרקים</span></div>
+        <div class="row"><button class="btn small" type="button" id="editg">עריכת הקבוצה</button>${empty ? `<button class="btn small" type="button" id="delg">מחיקת הקבוצה</button>` : ""}<button class="btn small" type="button" data-prev="${g.course}">תצוגה מקדימה</button></div></div>
+      <div id="editgbox"></div>
+      <dl class="gstats"><div><dt>ברשימה</dt><dd>${st.all}</dd></div><div><dt>נרשמו</dt><dd>${st.reg}</dd></div><div><dt>סיימו פרקים</dt><dd>${st.chapters}</dd></div><div><dt>עברו מבחן עיוני</dt><dd>${st.theory}</dd></div><div><dt>עברו מבחן סופי</dt><dd>${st.fxPassed}</dd></div><div><dt>סיימו קורס</dt><dd>${st.completed}</dd></div></dl>
+    </section>
+
+    <section class="sec fxbox ${g.fx_open ? "open" : ""}"><h2>מבחן סופי בכיתה</h2>
+      <p class="wlead">החניכים פותחים את המבחן בטלפון שלהם עם הסיסמה שתמסרו בכיתה. ${FX_SIZE} שאלות אקראיות מהקורס, ציון עובר ${PASS_PCT}. מי שיוצא מהאפליקציה באמצע, המבחן שלו ננעל, ורק אתם יכולים לפתוח אותו מחדש מהטבלה.</p>
+      <form class="row" id="pwf" novalidate>
+        <label class="field inline" for="fxpw">סיסמת המבחן (4-20 תווים)<input id="fxpw" type="text" autocomplete="off" maxlength="20" value="${esc(g.fx_password || "")}"></label>
+        <button class="btn" type="submit">שמירת סיסמה</button>
+        <button class="btn ${g.fx_open ? "" : "primary"}" type="button" id="fxtoggle">${g.fx_open ? "סגירת המבחן" : "פתיחת המבחן לקבוצה"}</button>
+      </form>
+      <div id="fxmsg" aria-live="polite">${g.fx_open ? `<div class="msg ok">המבחן פתוח עכשיו לקבוצה הזו. הטבלה מתעדכנת לבד כל 10 שניות.</div>` : ""}</div>
+      <p id="fxsum">${fxSummary(g)}</p>
+    </section>
+
+    <section class="sec"><h2>הוספת משתתפים לקבוצה</h2>
+      <form id="addf" novalidate>
+        <label class="field wide" for="tzs">מספרי תעודות זהות (אחד בכל שורה, או מופרדים בפסיק או ברווח)<textarea id="tzs" rows="3" inputmode="numeric"></textarea></label>
+        <div class="row"><button class="btn primary" type="submit">הוספה ל"${esc(g.name)}"</button></div>
+        <div id="addmsg" aria-live="polite"></div>
+        <p class="wlead">מספר שכבר קיים בקבוצה אחרת יעבור לקבוצה הזו. הפרטים וההתקדמות שלו יישמרו.</p>
+      </form></section>
+
+    <section class="sec"><h2>משתתפי הקבוצה (${st.all})</h2>
+      <div class="row filt"><input id="fq" type="search" placeholder="חיפוש לפי ת.ז., שם או טלפון" aria-label="חיפוש" value="${esc(adminFilter.q)}"></div>
+      <div class="tablewrap"><table class="stable"><thead><tr><th>ת.ז.</th><th>שם</th><th>טלפון</th><th>אימייל</th><th>נרשם</th><th>פרקים</th><th>מבחן עיוני</th><th>מבחן סופי</th><th>סיים קורס</th><th>תעודה</th><th>כניסה אחרונה</th><th>פעולות</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="wlead" id="cnt"></p>
+    </section>`;
+}
+
+function bindGroupPanel(g){
+  document.getElementById("editg").addEventListener("click", () => groupForm(g));
+  const dg = document.getElementById("delg");
+  dg && dg.addEventListener("click", async () => {
+    if (!dg.dataset.armed){ dg.dataset.armed = "1"; dg.textContent = "לחצו שוב למחיקה"; return; }
+    try { const r = await admin("group_delete", { id: g.id }); if (r.status === "ok"){ ss.set("fa-grp", null); adminHome(`הקבוצה "${g.name}" נמחקה.`); } else adminHome("אי אפשר למחוק קבוצה שיש בה משתתפים."); } catch (e) {}
+  });
+  app.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => { stopAdminTimer(); preview = { course: +b.dataset.prev, progress: [] }; document.body.classList.add("instructor"); home(); }));
+  document.getElementById("fq").addEventListener("input", (e) => { adminFilter.q = e.target.value; drawRows(); });
+  const fm = document.getElementById("fxmsg");
+  document.getElementById("pwf").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const pw = document.getElementById("fxpw").value.trim();
+    if (pw && (pw.length < 4 || pw.length > 20)){ fm.innerHTML = `<div class="msg bad">הסיסמה צריכה להיות 4-20 תווים.</div>`; return; }
+    try { const r = await admin("fx_config", { id: g.id, password: pw }); if (r.status === "ok"){ g.fx_password = pw || null; fm.innerHTML = `<div class="msg ok">${pw ? `הסיסמה נשמרה: <b>${esc(pw)}</b>` : "הסיסמה נמחקה."}</div>`; } else fm.innerHTML = `<div class="msg bad">לא נשמר.</div>`; }
+    catch (e) { if (e.message !== "auth") fm.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; }
+  });
+  document.getElementById("fxtoggle").addEventListener("click", async () => {
+    const open = !g.fx_open, pw = document.getElementById("fxpw").value.trim();
+    if (open && !pw){ fm.innerHTML = `<div class="msg bad">קודם קבעו סיסמה ושמרו אותה.</div>`; return; }
+    try {
+      const data = { id: g.id, open };
+      if (open && pw !== (g.fx_password || "")) data.password = pw;
+      const r = await admin("fx_config", data);
+      if (r.status === "no_password"){ fm.innerHTML = `<div class="msg bad">קודם קבעו סיסמה ושמרו אותה.</div>`; return; }
+      if (r.status === "bad_password"){ fm.innerHTML = `<div class="msg bad">הסיסמה צריכה להיות 4-20 תווים.</div>`; return; }
+      adminHome(open ? `המבחן הסופי נפתח לקבוצה "${g.name}". מסרו לחניכים את הסיסמה.` : `המבחן הסופי נסגר לקבוצה "${g.name}". מי שכבר באמצע יכול לסיים.`);
+    } catch (e) { if (e.message !== "auth") fm.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; }
+  });
+  document.getElementById("addf").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const raw = document.getElementById("tzs").value, m = document.getElementById("addmsg");
+    const tzs = raw.split(/[\s,;]+/).map(s => s.replace(/\D/g, "")).filter(Boolean);
+    if (!tzs.length){ m.innerHTML = `<div class="msg info">הקלידו לפחות מספר תעודת זהות אחד.</div>`; return; }
+    try {
+      const r = await admin("add", { tzs, group_id: g.id });
+      const parts = [];
+      if (r.added) parts.push(`נוספו ${r.added}`);
+      if (r.updated) parts.push(`עודכנו ${r.updated}`);
+      const bad = (r.invalid || []);
+      if (bad.length && !r.added && !r.updated){ m.innerHTML = `<div class="msg bad">מספרים לא תקינים (ספרת ביקורת שגויה): ${bad.map(esc).join(", ")}</div>`; return; }
+      adminHome(parts.join(", ") + (bad.length ? `. מספרים לא תקינים שלא נוספו: ${bad.join(", ")}` : "."));
+    } catch (e) { if (e.message !== "auth") m.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; }
+  });
+}
+
+// רענון אוטומטי של הטבלה כשהמבחן פתוח (כדי לראות מי ננעל), בלי לגעת בשדות שבהקלדה
+function stopAdminTimer(){ if (adminTimer){ clearInterval(adminTimer); adminTimer = null; } }
+function startAdminTimer(){
+  stopAdminTimer();
+  adminTimer = setInterval(async () => {
+    const g = curGroup();
+    if (!adminPin || !document.getElementById("tb") || !g || !g.fx_open){ return; }
+    if (document.getElementById("certdlg") || document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    try {
+      const r = await admin("list");
+      if (r.status !== "ok" || !document.getElementById("tb")) return;
+      adminData = r.students || []; adminGroups = r.groups || [];
+      const g2 = curGroup(); if (!g2) return;
+      const sum = document.getElementById("fxsum"); if (sum) sum.innerHTML = fxSummary(g2);
+      drawRows();
+    } catch (e) {}
+  }, 10000);
+}
+
+function fxCell(s){
+  const st = s.fx_status || "none";
+  if (st === "none") return `<span class="muted">—</span>`;
+  const locks = s.fx_locks ? `<br><span class="muted">יצא מהאפליקציה: ${s.fx_locks}</span>` : "";
+  if (st === "done") return `${s.fx_score} ${s.fx_passed ? `<span class="tag ok">עבר</span>` : `<span class="tag bad">לא עבר</span>`}${locks}<br><button class="chip" data-fx="fx_reset">מבחן חוזר</button>`;
+  if (st === "locked") return `<span class="tag bad">ננעל</span> <span class="muted">${s.fx_answered || 0}/${s.fx_total || FX_SIZE}</span>${locks}<br><button class="chip cert" data-fx="fx_reopen">פתיחה מחדש</button> <button class="chip" data-fx="fx_reset">איפוס</button>`;
+  if (st === "reopened") return `<span class="tag">נפתח מחדש</span><br><span class="muted">ממתין שהחניך ימשיך</span>${locks}`;
+  return `<span class="tag">בתהליך</span> <span class="muted">${s.fx_answered || 0}/${s.fx_total || FX_SIZE}</span>${locks}`;
+}
+
 function drawRows(){
-  const q = adminFilter.q.trim().toLowerCase(), cf = adminFilter.course;
-  const rows = adminData.filter(s => (!cf || String(s.course) === cf) &&
+  const g = curGroup(), tb = document.getElementById("tb");
+  if (!g || !tb) return;
+  const q = adminFilter.q.trim().toLowerCase();
+  const rows = adminData.filter(s => s.group_id === g.id &&
     (!q || [s.tz, s.name, s.phone, s.email].some(v => String(v || "").toLowerCase().includes(q))));
-  const tb = document.getElementById("tb");
   tb.innerHTML = rows.map(s => {
     const total = chaptersFor(s.course).length, done = chaptersFor(s.course).filter(c => (s.progress || []).includes(c.id)).length;
     return `<tr data-tz="${esc(s.tz)}">
       <td class="mono">${esc(s.tz)}</td>
-      <td><select class="cs" aria-label="קורס של ${esc(s.tz)}">${[22, 28, 44].map(c => `<option value="${c}" ${c === s.course ? "selected" : ""}>${c}</option>`).join("")}</select></td>
       <td>${s.name ? esc(s.name) : `<span class="muted">טרם נרשם</span>`}${s.locked ? ` <span class="tag bad">חסום</span>` : ""}</td>
       <td class="mono">${esc(s.phone || "")}</td>
       <td>${esc(s.email || "")}</td>
       <td>${fmtDate(s.registered_at)}</td>
       <td class="mono">${done}/${total}</td>
       <td>${s.exam_best != null ? `${s.exam_best} ${s.exam_passed ? `<span class="tag ok">עבר</span>` : `<span class="tag">לא עבר</span>`}<br><span class="muted">${s.exam_attempts === 1 ? "ניסיון אחד" : `${s.exam_attempts} ניסיונות`}</span>` : `<span class="muted">—</span>`}</td>
+      <td class="fxc">${fxCell(s)}</td>
       <td><label class="donebox"><input type="checkbox" class="dn" ${s.completed_at ? "checked" : ""} aria-label="סיים קורס: ${esc(s.tz)}"> ${s.completed_at ? fmtDate(s.completed_at) : ""}</label></td>
       <td>${s.completed_at ? (s.cert_issued_on ? `<button class="chip cert" data-cert>הפקה מחדש</button><br><span class="muted">הונפקה ${ilDate(s.cert_issued_on)}</span>` : `<button class="chip cert" data-cert>הנפק תעודה</button>`) : `<span class="muted">אחרי סימון ✓</span>`}</td>
       <td>${fmtDate(s.last_login, true)}</td>
-      <td class="acts">${s.locked ? `<button class="chip" data-act="unlock">שחרור חסימה</button>` : ""}
+      <td class="acts">${adminGroups.length > 1 ? `<select class="cs mv" aria-label="העברה לקבוצה אחרת"><option value="">העברה לקבוצה...</option>${adminGroups.filter(x => x.id !== g.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>` : ""}
+        ${s.locked ? `<button class="chip" data-act="unlock">שחרור חסימה</button>` : ""}
         ${s.registered_at ? `<button class="chip" data-act="reset_registration">איפוס הרשמה</button>` : ""}
         <button class="chip danger" data-act="remove">מחיקה</button></td></tr>`;
   }).join("") || `<tr><td colspan="12" class="muted">אין משתתפים להצגה.</td></tr>`;
-  document.getElementById("cnt").textContent = rows.length !== adminData.length ? `מוצגים ${rows.length} מתוך ${adminData.length}` : "";
+  document.getElementById("cnt").textContent = q && rows.length !== adminData.filter(s => s.group_id === g.id).length ? `מוצגים ${rows.length}` : "";
   tb.querySelectorAll("tr[data-tz]").forEach(tr => {
     const tz = tr.dataset.tz;
-    tr.querySelector(".cs").addEventListener("change", async (e) => {
-      try { await admin("set_course", { tz, course: +e.target.value }); const s = adminData.find(x => x.tz === tz); s.course = +e.target.value; drawRows(); }
-      catch (err) { if (err.message !== "auth") e.target.closest("td").insertAdjacentHTML("beforeend", `<span class="tag bad">שגיאה</span>`); }
+    const mv = tr.querySelector(".mv");
+    mv && mv.addEventListener("change", async () => {
+      if (!mv.value) return;
+      const to = grpById(+mv.value);
+      try { const r = await admin("set_group", { tz, group_id: +mv.value }); if (r.status === "ok") adminHome(`${tz} הועבר לקבוצה "${to ? to.name : ""}".`); } catch (e) {}
     });
     const dn = tr.querySelector(".dn");
     dn.addEventListener("change", async () => {
@@ -5394,6 +5889,15 @@ function drawRows(){
     });
     const cb = tr.querySelector("[data-cert]");
     cb && cb.addEventListener("click", () => certDialog(adminData.find(x => x.tz === tz)));
+    tr.querySelectorAll("[data-fx]").forEach(b => b.addEventListener("click", async () => {
+      const act = b.dataset.fx;
+      if (act === "fx_reset" && !b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "לחצו שוב: המבחן יימחק"; return; }
+      b.disabled = true;
+      try {
+        const r = await admin(act, { tz });
+        adminHome(act === "fx_reopen" ? (r.status === "ok" ? `המבחן של ${tz} נפתח מחדש. החניך ימשיך מאותה נקודה.` : `המבחן של ${tz} כבר לא נעול.`) : `המבחן הסופי של ${tz} אופס. אפשר לגשת אליו מחדש עם הסיסמה.`);
+      } catch (e) { b.disabled = false; }
+    }));
     tr.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
       const act = b.dataset.act;
       if ((act === "remove" || act === "reset_registration") && !b.dataset.armed){
@@ -5406,6 +5910,21 @@ function drawRows(){
       } catch (e) { b.disabled = false; }
     }));
   });
+}
+
+// ===== הניהול כאפליקציה =====
+const isAdminApp = () => !!window.ADMIN_APP;
+function adminInstallHint(){
+  if (isStandalone()) return "";
+  if (!isAdminApp()) return `<div class="msg info adinst">אפשר להתקין את הניהול כאפליקציה נפרדת בטלפון או במחשב: <a href="admin/">פתחו את דף הניהול כאפליקציה</a>.</div>`;
+  const p = platform();
+  if (installEvt) return `<div class="msg info adinst">התקנת הניהול כאפליקציה: <button class="btn small primary" type="button" id="adInstall">התקנה</button></div>`;
+  if (p.ios) return `<div class="msg info adinst">להתקנה באייפון: ב-Safari לחצו על <b>שיתוף</b> ואז <b>"הוספה למסך הבית"</b>.</div>`;
+  return `<div class="msg info adinst">להתקנה: בתפריט הדפדפן <span class="kbd">⋮</span> בחרו <b>"התקנת אפליקציה"</b> או <b>"הוספה למסך הבית"</b>.</div>`;
+}
+function bindAdminInstall(){
+  const b = document.getElementById("adInstall");
+  b && b.addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; const h = document.querySelector(".adinst"); h && h.remove(); });
 }
 
 // ===== הנפקת תעודה =====
@@ -5457,35 +5976,37 @@ function certDialog(s){
     const issued = issI.value;
     if (!issued){ m.innerHTML = `<div class="msg bad">חסר תאריך הנפקה.</div>`; return; }
     if (issued < end){ m.innerHTML = `<div class="msg bad">תאריך ההנפקה מוקדם מתאריך סיום הקורס.</div>`; return; }
-    const html = certDoc({ name, tz: document.getElementById("cdTz").checked ? s.tz : "", hours, courseName: "קורס " + COURSE_NAME[hours],
+    const showTz = document.getElementById("cdTz").checked;
+    const html = certDoc({ name, tz: showTz ? s.tz : "", hours, courseName: "קורס " + COURSE_NAME[hours],
       start: ilDate(start), end: ilDate(end), issued: ilDate(issued), valid: ilDate(validUntil(issued)),
-      logoUrl: logoData || new URL("logo.png", location.href).href });
+      logoUrl: logoData || new URL("logo.png", document.baseURI).href });
     const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
     const w = window.open(url, "_blank");
     if (!w){ m.innerHTML = `<div class="msg bad">הדפדפן חסם את פתיחת החלון. <a href="${url}" target="_blank" rel="noopener">לחצו כאן לפתיחת התעודה</a>.</div>`; return; }
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     close();
-    // שמירת תאריך ההנפקה, כדי שהפקה מחדש תצא עם אותו תאריך ואותו תוקף
-    if (s.cert_issued_on !== issued){
-      admin("set_cert_issued", { tz: s.tz, date: issued }).then(r => { if (r && r.status === "ok"){ s.cert_issued_on = issued; drawRows(); } }).catch(() => {});
-    }
+    // שמירת תאריך ההנפקה ופרטי התעודה: הפקה מחדש יוצאת עם אותו תאריך ותוקף, והחניך יכול לראות את התעודה באפליקציה
+    const cert = { name, tz: showTz ? s.tz : "", hours, courseName: "קורס " + COURSE_NAME[hours], start: ilDate(start), end: ilDate(end) };
+    admin("set_cert_issued", { tz: s.tz, date: issued, cert }).then(r => { if (r && r.status === "ok"){ s.cert_issued_on = issued; s.cert = cert; drawRows(); } }).catch(() => {});
   });
 }
 
 function exportCsv(){
   const cell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
   const txt = (v) => v ? `="${String(v).replace(/"/g, "")}"` : "";
-  const head = ["ת.ז.", "קורס (שעות)", "שם מלא", "טלפון", "אימייל", "תאריך הרשמה", "פרקים שהושלמו", "סה\"כ פרקים", "ציון מבחן גבוה", "ניסיונות מבחן", "עבר מבחן", "תאריך מעבר", "סיים קורס", "תאריך הנפקת תעודה", "תעודה בתוקף עד", "כניסה אחרונה"];
-  const lines = [head.map(cell).join(",")].concat(adminData.map(s => {
+  const g = curGroup(); if (!g) return;
+  const head = ["ת.ז.", "קורס (שעות)", "קבוצה", "שם מלא", "טלפון", "אימייל", "תאריך הרשמה", "פרקים שהושלמו", "סה\"כ פרקים", "מבחן עיוני: ציון גבוה", "מבחן עיוני: ניסיונות",
+    "מבחן סופי", "עבר מבחן סופי", "יציאות מהמבחן הסופי", "עבר מבחן עיוני", "תאריך מעבר מבחן עיוני", "סיים קורס", "תאריך הנפקת תעודה", "תעודה בתוקף עד", "כניסה אחרונה"];
+  const lines = [head.map(cell).join(",")].concat(adminData.filter(s => s.group_id === g.id).map(s => {
     const list = chaptersFor(s.course);
-    return [txt(s.tz), s.course, cell(s.name), txt(s.phone), cell(s.email), cell(fmtDate(s.registered_at)),
+    return [txt(s.tz), s.course, cell(g.name), cell(s.name), txt(s.phone), cell(s.email), cell(fmtDate(s.registered_at)),
       list.filter(c => (s.progress || []).includes(c.id)).length, list.length, s.exam_best == null ? "" : s.exam_best,
-      s.exam_attempts || 0, s.exam_passed ? "כן" : "לא", cell(fmtDate(s.exam_passed_at)), cell(s.completed_at ? fmtDate(s.completed_at) : "לא"), cell(s.cert_issued_on ? ilDate(s.cert_issued_on) : ""), cell(s.cert_issued_on ? ilDate(validUntil(s.cert_issued_on)) : ""), cell(fmtDate(s.last_login, true))].join(",");
+      s.exam_attempts || 0, s.fx_score == null ? cell(FX_TXT[s.fx_status] || "") : s.fx_score, s.fx_status === "done" ? (s.fx_passed ? "כן" : "לא") : "", s.fx_locks || 0, s.exam_passed ? "כן" : "לא", cell(fmtDate(s.exam_passed_at)), cell(s.completed_at ? fmtDate(s.completed_at) : "לא"), cell(s.cert_issued_on ? ilDate(s.cert_issued_on) : ""), cell(s.cert_issued_on ? ilDate(validUntil(s.cert_issued_on)) : ""), cell(fmtDate(s.last_login, true))].join(",");
   }));
   const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `משתתפים-עזרה-ראשונה-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `${g.name.replace(/[\\/:*?"<>|]/g, "-")}-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
@@ -5494,7 +6015,8 @@ function exportCsv(){
 const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches ||
   window.matchMedia("(display-mode: minimal-ui)").matches || window.navigator.standalone === true;
 let installEvt = null;
-window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (document.getElementById("installBox")) installView(); });
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (document.getElementById("installBox")) installView();
+  const h = document.querySelector(".adinst"); if (h && window.ADMIN_APP){ h.outerHTML = adminInstallHint(); bindAdminInstall(); } });
 window.addEventListener("appinstalled", () => { installEvt = null; if (document.getElementById("installBox")) installView(true); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
@@ -5586,11 +6108,11 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261218183641";
+const APP_VERSION = "20261218185518";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
-  if (document.querySelector(".examq")) return false;                 // באמצע מבחן
+  if (document.querySelector(".examq") || (fx && fx.active)) return false;  // באמצע מבחן
   if (document.querySelector("#qform input:checked")) return false;   // באמצע בוחן פרק
   return ![...document.querySelectorAll("input:not([type=radio]):not([type=checkbox]), textarea")].some(i => i.value.trim()); // טופס בהקלדה
 }
@@ -5621,7 +6143,7 @@ home = _navWrap(home); courseView = _navWrap(courseView); chapter = _navWrap(cha
   if (hb){ hb.setAttribute("aria-label", T("חזרה למסך הבית")); const b = hb.querySelector("b"); if (b) b.textContent = T("לומדת עזרה ראשונה"); }
 })();
 async function boot(){
-  if (location.hash === "#admin") return adminLogin();
+  if (location.hash === "#admin" || window.ADMIN_APP) return adminLogin();
   if (!isStandalone()) return installView();
   const t = ls.get("fa-token");
   if (!t) return loginView();
