@@ -5,7 +5,7 @@
   "description": "ניהול קבוצות, משתתפים, מבחנים ותעודות",
   "lang": "he",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./?app=admin",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
