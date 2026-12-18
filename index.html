@@ -436,6 +436,8 @@ body.fxmode #meter .btn{display:none}
 .certfit{flex:1;width:100%;position:relative;overflow:hidden;display:flex;justify-content:center}
 .certfit iframe{width:794px;height:1123px;border:0;background:#d6ecfb;transform-origin:top center;flex:none}
 .certnote{color:#fff;font-size:.8rem;margin:.3rem 0 0;text-align:center}
+.remindcard{display:flex;flex-direction:column;gap:.35rem;background:var(--card);border:1.5px dashed var(--accent);border-radius:14px;padding:.85rem 1rem;margin:0 0 .9rem}
+.remindcard b{font-size:1.05rem}.remindcard span{color:var(--muted);font-size:.92rem}
 /* שפות */
 .langbar{display:flex;justify-content:center;gap:.4rem;margin:0 0 .9rem;flex-wrap:wrap}
 .langbtn{font:inherit;font-size:.92rem;padding:.3rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -4685,6 +4687,8 @@ TRUI("ru", {
 "אם לא נפתח חלון הדפסה, צלמו את המסך.": "Если окно печати не открылось, сделайте снимок экрана."
 });
 
+TRUI("en", {"תזכורות לימוד": "Study reminders", "קבלו התראה בימי ראשון וחמישי ב-16:00 עם מספר הפרקים שנשארו לכם להשלים.": "Get a notification on Sundays and Thursdays at 16:00 with the number of chapters you still have to complete.", "הפעלת תזכורות": "Turn on reminders", "לא עכשיו": "Not now", "ההתראות לא אושרו. אפשר לאפשר אותן בהגדרות הטלפון, בהגדרות האפליקציה.": "Notifications were not allowed. You can allow them in the phone settings, under the app settings.", "התזכורות הופעלו. תקבלו התראה בימי ראשון וחמישי ב-16:00, כל עוד נשארו פרקים להשלמה.": "Reminders are on. You will get a notification on Sundays and Thursdays at 16:00 while you still have chapters to complete.", "לא הצלחנו להפעיל תזכורות. נסו שוב מאוחר יותר.": "We could not turn on reminders. Please try again later.", "אין פרסומות ואין כלי מעקב. התראות נשלחות רק אם תאשרו אותן: תזכורת להשלמת הפרקים בימי ראשון וחמישי ב-16:00.": "No ads and no tracking tools. Notifications are sent only if you allow them: a reminder to complete the chapters on Sundays and Thursdays at 16:00."});
+TRUI("ru", {"תזכורות לימוד": "Напоминания об учёбе", "קבלו התראה בימי ראשון וחמישי ב-16:00 עם מספר הפרקים שנשארו לכם להשלים.": "Получайте уведомление по воскресеньям и четвергам в 16:00 с числом глав, которые осталось пройти.", "הפעלת תזכורות": "Включить напоминания", "לא עכשיו": "Не сейчас", "ההתראות לא אושרו. אפשר לאפשר אותן בהגדרות הטלפון, בהגדרות האפליקציה.": "Уведомления не разрешены. Их можно разрешить в настройках телефона, в настройках приложения.", "התזכורות הופעלו. תקבלו התראה בימי ראשון וחמישי ב-16:00, כל עוד נשארו פרקים להשלמה.": "Напоминания включены. Вы будете получать уведомление по воскресеньям и четвергам в 16:00, пока остаются непройденные главы.", "לא הצלחנו להפעיל תזכורות. נסו שוב מאוחר יותר.": "Не удалось включить напоминания. Попробуйте позже.", "אין פרסומות ואין כלי מעקב. התראות נשלחות רק אם תאשרו אותן: תזכורת להשלמת הפרקים בימי ראשון וחמישי ב-16:00.": "Нет рекламы и средств отслеживания. Уведомления отправляются, только если вы их разрешите: напоминание пройти главы по воскресеньям и четвергам в 16:00."});
 /* ================= תעודת סיום קורס: נבנית בדף הניהול ומודפסת / נשמרת כ-PDF ================= */
 function certDoc(d){
   const e = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -5064,6 +5068,7 @@ function home(welcome){
       <h1>${preview && !preview.as ? T("לומדת עזרה ראשונה") : T("שלום, {n}", { n: `<bdi>${esc(String(c.name || "").split(" ")[0])}</bdi>` })}</h1>
       <p>${T("קורס עזרה ראשונה בהיקף {h} שעות: {name}", { h: c.course, name: esc(courseNm(c.course)) })}</p></div>
     ${W ? certCard() : ""}
+    ${remindCard()}
     ${sosButton()}
     <button class="hubtile" type="button" id="toCourse"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5zM8 7v2h8V7z"/></svg></span>
       <span class="tt"><b>${T("הקורס שלי")}</b><span>${T("{a} מתוך {b} פרקים", { a: done, b: list.length })}${examTxt}</span></span><span class="go" aria-hidden="true">${GO}</span></button>
@@ -5079,6 +5084,7 @@ function home(welcome){
     document.getElementById("hubmsg").innerHTML = `<div class="msg info">בצפייה כחניך אי אפשר להיכנס למבחן הסופי. מצב המבחן שלו: <b>${esc(FX_TXT[W.fx_status] || "")}</b>${W.fx_score != null ? `, ציון ${W.fx_score}` : ""}.</div>`;
   });
   const cvb = document.getElementById("toCert"); cvb && cvb.addEventListener("click", certView);
+  bindRemind();
   document.getElementById("toEnrich").addEventListener("click", () => {
     if (enrichOpen()) return enrichView();
     document.getElementById("hubmsg").innerHTML = `<div class="msg info">${T("ההעשרות נפתחות אחרי שהמדריך מאשר שסיימת את הקורס, כולל החלק המעשי. אחרי האישור הן ייפתחו כאן אוטומטית.")}</div>`;
@@ -5091,6 +5097,44 @@ function home(welcome){
       if (r && r.status === "ok" && S && S.token === tok){ updateS(r); if (hubSig() !== sig && document.getElementById("toEnrich")) home(); }
     }).catch(() => {});
   }
+}
+/* =================== תזכורות (התראות) =================== */
+// תזכורת בימי ראשון וחמישי ב-16:00 למי שנשארו לו פרקים. נשלחת מהשרת רק למי שאישר התראות.
+const VAPID_PUB = "BOeJfXT0SdM00rIlZT7REB_K039Yvk7A2YXLw-Ps4UmdAinY3Mhu4VRmBsY0EAF-MHa0JUyi5xtetgYoJDsPhi0";
+const pushOk = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && window.isSecureContext;
+const b64u = (s) => { const b = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+let pushSynced = false;
+async function pushSubscribe(){
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) });
+  const j = sub.toJSON();
+  const r = await rpc("lomda_push_subscribe", { p_token: S.token, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_lang: LANG });
+  if (r.status !== "ok") throw new Error(r.status);
+  pushSynced = true; return true;
+}
+const chaptersLeft = () => track().filter(c => !passed(c.id)).length;
+function remindCard(){
+  if (preview || !S || !pushOk() || S.completed || !chaptersLeft() || Notification.permission !== "default") return "";
+  try { if (sessionStorage.getItem("fa-remind-later")) return ""; } catch (e) {}
+  return `<div class="remindcard" id="remindCard"><b>${T("תזכורות לימוד")}</b>
+    <span>${T("קבלו התראה בימי ראשון וחמישי ב-16:00 עם מספר הפרקים שנשארו לכם להשלים.")}</span>
+    <div class="row"><button class="btn small primary" type="button" id="remindOn">${T("הפעלת תזכורות")}</button><button class="btn small" type="button" id="remindLater">${T("לא עכשיו")}</button></div>
+    <div id="remindMsg" aria-live="polite"></div></div>`;
+}
+function bindRemind(){
+  // מי שכבר אישר התראות: מוודאים שהמכשיר רשום בשרת (פעם אחת בכל פתיחה)
+  if (!preview && S && pushOk() && Notification.permission === "granted" && !pushSynced) pushSubscribe().catch(() => {});
+  const on = document.getElementById("remindOn"), later = document.getElementById("remindLater"), m = document.getElementById("remindMsg");
+  later && later.addEventListener("click", () => { try { sessionStorage.setItem("fa-remind-later", "1"); } catch (e) {} const c = document.getElementById("remindCard"); c && c.remove(); });
+  on && on.addEventListener("click", async () => {
+    on.disabled = true;
+    let p = "default";
+    try { p = await Notification.requestPermission(); } catch (e) {}
+    if (p !== "granted"){ m.innerHTML = `<div class="msg info">${T("ההתראות לא אושרו. אפשר לאפשר אותן בהגדרות הטלפון, בהגדרות האפליקציה.")}</div>`; on.disabled = false; return; }
+    try { await pushSubscribe(); const c = document.getElementById("remindCard"); if (c) c.innerHTML = `<div class="msg ok">${T("התזכורות הופעלו. תקבלו התראה בימי ראשון וחמישי ב-16:00, כל עוד נשארו פרקים להשלמה.")}</div>`; }
+    catch (e) { m.innerHTML = `<div class="msg bad">${T("לא הצלחנו להפעיל תזכורות. נסו שוב מאוחר יותר.")}</div>`; on.disabled = false; }
+  });
 }
 const hubSig = () => S ? [S.completed, S.fx_open, S.fx_status, S.fx_score, S.cert_issued_on, !!S.cert].join("|") : "";
 function certCard(){
@@ -5743,7 +5787,7 @@ function groupForm(g){
 function groupStats(g){
   const rows = adminData.filter(s => s.group_id === g.id), list = chaptersFor(g.course);
   const c = (f) => rows.filter(f).length;
-  return { all: rows.length, reg: c(s => s.registered_at), chapters: c(s => list.every(ch => (s.progress || []).includes(ch.id))),
+  return { push: c(s => s.push), all: rows.length, reg: c(s => s.registered_at), chapters: c(s => list.every(ch => (s.progress || []).includes(ch.id))),
     theory: c(s => s.exam_passed), fxDone: c(s => s.fx_status === "done"), fxPassed: c(s => s.fx_passed), completed: c(s => s.completed_at),
     active: c(s => s.fx_status === "active"), locked: c(s => s.fx_status === "locked"), reopened: c(s => s.fx_status === "reopened"), total: list.length };
 }
@@ -5758,7 +5802,7 @@ function groupPanel(g){
       <div class="adhead"><div><h2 style="margin:0">${esc(g.name)}</h2><span class="muted">${g.course} שעות: ${esc(COURSE_NAME[g.course])} · ${st.total} פרקים</span></div>
         <div class="row"><button class="btn small" type="button" id="editg">עריכת הקבוצה</button>${empty ? `<button class="btn small" type="button" id="delg">מחיקת הקבוצה</button>` : ""}<button class="btn small" type="button" data-prev="${g.course}">תצוגה מקדימה</button></div></div>
       <div id="editgbox"></div>
-      <dl class="gstats"><div><dt>ברשימה</dt><dd>${st.all}</dd></div><div><dt>נרשמו</dt><dd>${st.reg}</dd></div><div><dt>סיימו פרקים</dt><dd>${st.chapters}</dd></div><div><dt>עברו מבחן עיוני</dt><dd>${st.theory}</dd></div><div><dt>עברו מבחן סופי</dt><dd>${st.fxPassed}</dd></div><div><dt>סיימו קורס</dt><dd>${st.completed}</dd></div></dl>
+      <dl class="gstats"><div><dt>ברשימה</dt><dd>${st.all}</dd></div><div><dt>נרשמו</dt><dd>${st.reg}</dd></div><div><dt>סיימו פרקים</dt><dd>${st.chapters}</dd></div><div><dt>עברו מבחן עיוני</dt><dd>${st.theory}</dd></div><div><dt>עברו מבחן סופי</dt><dd>${st.fxPassed}</dd></div><div><dt>סיימו קורס</dt><dd>${st.completed}</dd></div><div><dt>הפעילו תזכורות</dt><dd>${st.push}</dd></div></dl>
     </section>
 
     <section class="sec fxbox ${g.fx_open ? "open" : ""}"><h2>מבחן סופי בכיתה</h2>
@@ -5872,7 +5916,7 @@ function drawRows(){
     const total = chaptersFor(s.course).length, done = chaptersFor(s.course).filter(c => (s.progress || []).includes(c.id)).length;
     return `<tr data-tz="${esc(s.tz)}">
       <td class="mono">${esc(s.tz)}</td>
-      <td>${s.name ? esc(s.name) : `<span class="muted">טרם נרשם</span>`}${s.locked ? ` <span class="tag bad">חסום</span>` : ""}</td>
+      <td>${s.name ? esc(s.name) : `<span class="muted">טרם נרשם</span>`}${s.locked ? ` <span class="tag bad">חסום</span>` : ""}${s.push ? ` <span class="tag ok" title="הפעיל תזכורות בטלפון">🔔 תזכורות</span>` : ""}</td>
       <td class="mono">${esc(s.phone || "")}</td>
       <td>${esc(s.email || "")}</td>
       <td>${fmtDate(s.registered_at)}</td>
@@ -5886,6 +5930,7 @@ function drawRows(){
         ${s.locked ? `<button class="chip" data-act="unlock">שחרור חסימה</button>` : ""}
         ${s.registered_at ? `<button class="chip" data-act="reset_registration">איפוס הרשמה</button>` : ""}
         <button class="chip" data-as>כניסה כחניך</button>
+        ${s.push ? `<button class="chip" data-push>שליחת תזכורת לבדיקה</button>` : ""}
         <button class="chip danger" data-act="remove">מחיקה</button></td></tr>`;
   }).join("") || `<tr><td colspan="12" class="muted">אין משתתפים להצגה.</td></tr>`;
   document.getElementById("cnt").textContent = q && rows.length !== adminData.filter(s => s.group_id === g.id).length ? `מוצגים ${rows.length}` : "";
@@ -5907,6 +5952,11 @@ function drawRows(){
     });
     const cb = tr.querySelector("[data-cert]");
     cb && cb.addEventListener("click", () => certDialog(adminData.find(x => x.tz === tz)));
+    const pb = tr.querySelector("[data-push]");
+    pb && pb.addEventListener("click", async () => {
+      pb.disabled = true;
+      try { const r = await admin("push_test", { tz }); pb.textContent = r.status === "ok" ? "נשלחה ✓" : "אין מכשיר רשום"; } catch (e) { pb.disabled = false; }
+    });
     tr.querySelector("[data-as]").addEventListener("click", () => {
       const st = adminData.find(x => x.tz === tz); if (!st) return;
       stopAdminTimer(); preview = { course: st.course, progress: (st.progress || []).slice(), as: st }; document.body.classList.remove("instructor"); home();
@@ -6148,7 +6198,7 @@ function installView(justInstalled){
     <div class="privacy"><h2>${T("פרטיות")}</h2><ul>
       <li>${T("האפליקציה לא אוספת שום מידע אישי מעבר למה שתבחרו למסור בהרשמה: שם מלא, טלפון ואימייל, יחד עם מספר תעודת הזהות שהמדריך הזין.")}</li>
       <li>${T("אין גישה <b>למיקום, למצלמה, למיקרופון</b>, לאנשי הקשר, לתמונות או לקבצים במכשיר, והאפליקציה לא תבקש הרשאות כאלה.")}</li>
-      <li>${T("אין פרסומות, אין כלי מעקב ולא נשלחות התראות.")}</li>
+      <li>${T("אין פרסומות ואין כלי מעקב. התראות נשלחות רק אם תאשרו אותן: תזכורת להשלמת הפרקים בימי ראשון וחמישי ב-16:00.")}</li>
       <li>${T("הפרטים משמשים את מדריך הקורס בלבד: לניהול הקורס, למעקב אחר ההתקדמות ולהנפקת תעודה.")}</li>
     </ul></div>`);
   bindLang(app);
@@ -6168,7 +6218,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261218191507";
+const APP_VERSION = "20261218192922";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
