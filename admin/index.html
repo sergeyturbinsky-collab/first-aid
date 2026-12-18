@@ -4857,10 +4857,18 @@ let S = null;        // תלמיד מחובר
 let preview = null;  // תצוגה מקדימה של מדריך: { course, progress }
 let adminPin = null;
 
-const ctx = () => preview ? { course: preview.course, progress: preview.progress, name: T("תצוגה מקדימה") } : (S || { course: 44, progress: [], name: "" });
+const ctx = () => preview ? { course: preview.course, progress: preview.progress, name: preview.as ? (preview.as.name || preview.as.tz) : T("תצוגה מקדימה") } : (S || { course: 44, progress: [], name: "" });
+// הנתונים של החניך שמוצג: החניך המחובר, או חניך שהמדריך נכנס לצפות בו מהניהול
+const who = () => {
+  if (!preview) return S;
+  const a = preview.as; if (!a) return null;
+  const g = (adminGroups || []).find(x => x.id === a.group_id);
+  return { name: a.name, completed: !!a.completed_at, exam_best: a.exam_best, exam_passed: a.exam_passed, fx_open: !!(g && g.fx_open),
+    fx_status: a.fx_status || "none", fx_score: a.fx_score, fx_passed: a.fx_passed, cert_issued_on: a.cert_issued_on, cert: a.cert };
+};
 const track = () => CHAPTERS.filter(c => c.tracks.includes(ctx().course));
 const passed = (id) => ctx().progress.includes(id);
-const isOpen = (list, i) => !!preview || i === 0 || passed(list[i - 1].id) || passed(list[i].id);
+const isOpen = (list, i) => !!(preview && !preview.as) || i === 0 || passed(list[i - 1].id) || passed(list[i].id);
 
 function setSession(token, r){
   S = { token, course: r.course, name: r.name, email: r.email, phone: r.phone, progress: r.progress || [],
@@ -4894,7 +4902,7 @@ function renderTop(){
   const ep = document.getElementById("exitPreview");
   ep && ep.addEventListener("click", () => { preview = null; document.body.classList.remove("instructor"); adminHome(); });
 }
-function goHome(){ if (fx && fx.active) return; if (S || preview) home(); else if (adminPin) adminHome(); else if (window.ADMIN_APP) adminLogin(); else if (location.hash !== "#admin" && !isStandalone()) installView(); else loginView(); }
+function goHome(){ if (fx && fx.active) return; if (S || preview) home(); else if (adminPin) adminHome(); else if (window.ADMIN_APP) (adminInstalled() ? adminLogin() : adminGate()); else if (location.hash !== "#admin" && !isStandalone()) installView(); else loginView(); }
 
 function loading(t){ cleanupWidgets(); app.innerHTML = `<div class="wrap"><p class="loading">${esc(t || T("טוען..."))}</p></div>`; }
 
@@ -5043,30 +5051,35 @@ function registerView(token, course, msg){
 }
 
 /* =================== מסך הבית =================== */
-const enrichOpen = () => !!preview || !!(S && S.completed);
+const enrichOpen = () => preview ? (!preview.as || !!preview.as.completed_at) : !!(S && S.completed);
+const asBanner = () => preview && preview.as ? `<div class="banner"><b>צפייה כחניך: ${esc(preview.as.name || "טרם נרשם")} (${esc(preview.as.tz)}).</b> רואים בדיוק את מה שהוא רואה, כולל פרקים נעולים. שום דבר שתעשו כאן לא נשמר אצלו, והמבחן הסופי לא נפתח מכאן.</div>` : "";
 function home(welcome){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
   const list = track(), c = ctx(), done = list.filter(ch => passed(ch.id)).length;
-  const examTxt = preview ? "" : (S.exam_passed ? " · " + T("עברת את המבחן ({s})", { s: S.exam_best }) : (S.exam_best != null ? " · " + T("ציון גבוה במבחן: {s}", { s: S.exam_best }) : ""));
+  const W = who();
+  const examTxt = !W ? "" : (W.exam_passed ? " · " + T("עברת את המבחן ({s})", { s: W.exam_best }) : (W.exam_best != null ? " · " + T("ציון גבוה במבחן: {s}", { s: W.exam_best }) : ""));
   const open = enrichOpen();
   app.innerHTML = `<div class="wrap hub">
-    ${preview ? `<div class="banner"><b>תצוגה מקדימה למדריך, קורס ${c.course} שעות.</b> כל הפרקים וההעשרות פתוחים, ההתקדמות לא נשמרת, וסימוני "עודכן" מראים מה השתנה לעומת המצגת.</div>` : ""}
+    ${asBanner()}${preview && !preview.as ? `<div class="banner"><b>תצוגה מקדימה למדריך, קורס ${c.course} שעות.</b> כל הפרקים וההעשרות פתוחים, ההתקדמות לא נשמרת, וסימוני "עודכן" מראים מה השתנה לעומת המצגת.</div>` : ""}
     ${welcome ? `<div class="msg ok">${T("ההרשמה הושלמה. ברוכים הבאים, {n}!", { n: `<bdi>${esc(c.name)}</bdi>` })}</div>` : ""}
     <div class="hubhead"><img class="hublogo" src="logo.png" alt="HMS First Aid Training">
-      <h1>${preview ? T("לומדת עזרה ראשונה") : T("שלום, {n}", { n: `<bdi>${esc(String(c.name || "").split(" ")[0])}</bdi>` })}</h1>
+      <h1>${preview && !preview.as ? T("לומדת עזרה ראשונה") : T("שלום, {n}", { n: `<bdi>${esc(String(c.name || "").split(" ")[0])}</bdi>` })}</h1>
       <p>${T("קורס עזרה ראשונה בהיקף {h} שעות: {name}", { h: c.course, name: esc(courseNm(c.course)) })}</p></div>
-    ${preview ? "" : certCard()}
+    ${W ? certCard() : ""}
     ${sosButton()}
     <button class="hubtile" type="button" id="toCourse"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5zM8 7v2h8V7z"/></svg></span>
       <span class="tt"><b>${T("הקורס שלי")}</b><span>${T("{a} מתוך {b} פרקים", { a: done, b: list.length })}${examTxt}</span></span><span class="go" aria-hidden="true">${GO}</span></button>
     <button class="hubtile ${open ? "" : "locked"}" type="button" id="toEnrich" ${open ? "" : 'aria-disabled="true"'}><span class="ti" aria-hidden="true">${open ? `<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>` : `<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>`}</span>
       <span class="tt"><b>${T("העשרות")}</b><span>${open ? T("{n} נושאים להעמקה אחרי הקורס", { n: ENRICH.length }) : T("ייפתח אחרי סיום הקורס, כולל החלק המעשי")}</span></span>${open ? `<span class="go" aria-hidden="true">${GO}</span>` : ""}</button>
-    ${preview ? "" : fxTile()}
+    ${W ? fxTile() : ""}
     <div id="hubmsg" aria-live="polite"></div>
   </div>`;
   bindSos(app);
   document.getElementById("toCourse").addEventListener("click", courseView);
-  const fxb = document.getElementById("toFx"); fxb && fxb.addEventListener("click", fxView);
+  const fxb = document.getElementById("toFx"); fxb && fxb.addEventListener("click", () => {
+    if (!preview) return fxView();
+    document.getElementById("hubmsg").innerHTML = `<div class="msg info">בצפייה כחניך אי אפשר להיכנס למבחן הסופי. מצב המבחן שלו: <b>${esc(FX_TXT[W.fx_status] || "")}</b>${W.fx_score != null ? `, ציון ${W.fx_score}` : ""}.</div>`;
+  });
   const cvb = document.getElementById("toCert"); cvb && cvb.addEventListener("click", certView);
   document.getElementById("toEnrich").addEventListener("click", () => {
     if (enrichOpen()) return enrichView();
@@ -5083,12 +5096,14 @@ function home(welcome){
 }
 const hubSig = () => S ? [S.completed, S.fx_open, S.fx_status, S.fx_score, S.cert_issued_on, !!S.cert].join("|") : "";
 function certCard(){
+  const S = who();
   if (!S || !S.cert_issued_on) return "";
   return `<div class="certcard"><b>${T("התעודה שלך הונפקה")}</b>
     <span>${T("הונפקה ב-{d} · בתוקף עד {v}", { d: ilDate(S.cert_issued_on), v: ilDate(validUntil(S.cert_issued_on)) })}</span>
     ${S.cert ? `<button class="btn small primary" type="button" id="toCert">${T("הצגת התעודה")}</button>` : `<span class="muted">${T("את התעודה תקבלו מהמדריך.")}</span>`}</div>`;
 }
 function fxTile(){
+  const S = who();
   const st = S.fx_status || "none";
   const sub = st === "done" ? T("הוגש. ציון: {s}", { s: S.fx_score }) : st === "locked" ? T("המבחן ננעל. פנו למדריך.") : st === "reopened" ? T("המדריך פתח מחדש. אפשר להמשיך.") :
     S.fx_open ? T("פתוח עכשיו. היכנסו עם הסיסמה מהמדריך.") : T("ייפתח ביום המבחן, בכיתה, עם סיסמה מהמדריך");
@@ -5131,9 +5146,9 @@ function courseView(){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
   const list = track(), c = ctx();
   const next = list.findIndex(ch => !passed(ch.id));
-  const best = preview ? null : S.exam_best;
+  const best = who() ? who().exam_best : null;
   app.innerHTML = `
-    ${preview ? `<div class="banner"><b>תצוגה מקדימה למדריך, קורס ${c.course} שעות.</b> כל הפרקים פתוחים, ההתקדמות לא נשמרת, וסימוני "עודכן" מראים מה השתנה לעומת המצגת.</div>` : ""}
+    ${asBanner()}${preview && !preview.as ? `<div class="banner"><b>תצוגה מקדימה למדריך, קורס ${c.course} שעות.</b> כל הפרקים פתוחים, ההתקדמות לא נשמרת, וסימוני "עודכן" מראים מה השתנה לעומת המצגת.</div>` : ""}
     <div class="backrow"><button class="linkbtn" type="button" id="toHub">${T("חזרה למסך הבית")}</button></div>
     <div class="intro">
       <h1>${T("עזרה ראשונה: מהבסיס ועד הצלת חיים")}</h1>
@@ -5592,6 +5607,7 @@ function fxDoneScreen(){
 
 /* =================== התעודה של החניך (אחרי שהמדריך הנפיק) =================== */
 function certView(){
+  const S = who();
   const c = S && S.cert; if (!c || !S.cert_issued_on) return;
   let html = certDoc({ name: c.name, tz: c.tz, hours: c.hours, courseName: c.courseName, start: c.start, end: c.end,
     issued: ilDate(S.cert_issued_on), valid: ilDate(validUntil(S.cert_issued_on)), logoUrl: new URL("logo.png", document.baseURI).href, noBar: true });
@@ -5660,7 +5676,7 @@ async function adminHome(note){
   app.innerHTML = `
     <div class="admin">
       <div class="adhead"><h1>ניהול הלומדה</h1>
-        <div class="row"><button class="btn small" type="button" id="refresh">רענון</button><button class="btn small" type="button" id="csv" ${g ? "" : "disabled"}>ייצוא לאקסל</button><button class="btn small" type="button" id="alogout">יציאה מהניהול</button></div></div>
+        <div class="row"><span class="muted">תצוגת חניך:</span>${[22, 28, 44].map(h => `<button class="btn small" type="button" data-prev="${h}">${h} שעות</button>`).join("")}<button class="btn small" type="button" id="refresh">רענון</button><button class="btn small" type="button" id="csv" ${g ? "" : "disabled"}>ייצוא לאקסל</button><button class="btn small" type="button" id="alogout">יציאה מהניהול</button></div></div>
       ${adminInstallHint()}
       ${note ? `<div class="msg ok">${esc(note)}</div>` : ""}
       <nav class="gtabs" aria-label="קבוצות">${adminGroups.map(x => {
@@ -5681,6 +5697,7 @@ async function adminHome(note){
   document.getElementById("alogout").addEventListener("click", () => { adminPin = null; ss.set("fa-admin", null); stopAdminTimer(); adminLogin(); });
   document.getElementById("csv").addEventListener("click", exportCsv);
   app.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => { ss.set("fa-grp", b.dataset.g); adminFilter.q = ""; adminHome(); }));
+  app.querySelectorAll(".admin > .adhead [data-prev]").forEach(b => b.addEventListener("click", () => { stopAdminTimer(); preview = { course: +b.dataset.prev, progress: [] }; document.body.classList.add("instructor"); home(); }));
   document.getElementById("newg").addEventListener("click", () => groupForm(null));
   if (g) bindGroupPanel(g);
   document.getElementById("pinf").addEventListener("submit", async (ev) => {
@@ -5779,7 +5796,7 @@ function bindGroupPanel(g){
     if (!dg.dataset.armed){ dg.dataset.armed = "1"; dg.textContent = "לחצו שוב למחיקה"; return; }
     try { const r = await admin("group_delete", { id: g.id }); if (r.status === "ok"){ ss.set("fa-grp", null); adminHome(`הקבוצה "${g.name}" נמחקה.`); } else adminHome("אי אפשר למחוק קבוצה שיש בה משתתפים."); } catch (e) {}
   });
-  app.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => { stopAdminTimer(); preview = { course: +b.dataset.prev, progress: [] }; document.body.classList.add("instructor"); home(); }));
+  app.querySelectorAll(".gpanel [data-prev]").forEach(b => b.addEventListener("click", () => { stopAdminTimer(); preview = { course: +b.dataset.prev, progress: [] }; document.body.classList.add("instructor"); home(); }));
   document.getElementById("fq").addEventListener("input", (e) => { adminFilter.q = e.target.value; drawRows(); });
   const fm = document.getElementById("fxmsg");
   document.getElementById("pwf").addEventListener("submit", async (ev) => {
@@ -5870,6 +5887,7 @@ function drawRows(){
       <td class="acts">${adminGroups.length > 1 ? `<select class="cs mv" aria-label="העברה לקבוצה אחרת"><option value="">העברה לקבוצה...</option>${adminGroups.filter(x => x.id !== g.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>` : ""}
         ${s.locked ? `<button class="chip" data-act="unlock">שחרור חסימה</button>` : ""}
         ${s.registered_at ? `<button class="chip" data-act="reset_registration">איפוס הרשמה</button>` : ""}
+        <button class="chip" data-as>כניסה כחניך</button>
         <button class="chip danger" data-act="remove">מחיקה</button></td></tr>`;
   }).join("") || `<tr><td colspan="12" class="muted">אין משתתפים להצגה.</td></tr>`;
   document.getElementById("cnt").textContent = q && rows.length !== adminData.filter(s => s.group_id === g.id).length ? `מוצגים ${rows.length}` : "";
@@ -5891,6 +5909,10 @@ function drawRows(){
     });
     const cb = tr.querySelector("[data-cert]");
     cb && cb.addEventListener("click", () => certDialog(adminData.find(x => x.tz === tz)));
+    tr.querySelector("[data-as]").addEventListener("click", () => {
+      const st = adminData.find(x => x.tz === tz); if (!st) return;
+      stopAdminTimer(); preview = { course: st.course, progress: (st.progress || []).slice(), as: st }; document.body.classList.remove("instructor"); home();
+    });
     tr.querySelectorAll("[data-fx]").forEach(b => b.addEventListener("click", async () => {
       const act = b.dataset.fx;
       if (act === "fx_reset" && !b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "לחצו שוב: המבחן יימחק"; return; }
@@ -5916,11 +5938,39 @@ function drawRows(){
 
 // ===== הניהול כאפליקציה =====
 const isAdminApp = () => !!window.ADMIN_APP;
+// הניהול נפתח כאפליקציה מותקנת? באנדרואיד מוודאים שזו אפליקציית הניהול ולא אפליקציית החניכים (שבולעת את הקישור)
+const adminInstalled = () => isStandalone() && (!platform().android || /[?&]app=admin\b/.test(location.search));
+// מסך חובה: בלי התקנה אין כניסה לניהול
+function adminGate(justInstalled){
+  cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
+  const p = platform(), link = new URL("admin/", document.baseURI).href;
+  const copy = `<div class="copyrow"><input id="adLnk" readonly value="${esc(link)}" aria-label="קישור לניהול"><button class="btn small" type="button" id="adCp">העתקה</button></div>`;
+  let how;
+  if (justInstalled) how = `<div class="msg ok">אפליקציית הניהול הותקנה. סגרו את הדף הזה ופתחו את <b>"ניהול לומדה"</b> ממסך הבית או מרשימת האפליקציות.</div>`;
+  else if (isStandalone()) how = `<div class="msg info">הקישור נפתח בתוך אפליקציית החניכים, ומשם אי אפשר להתקין את הניהול.</div>
+      <ol class="isteps"><li>העתיקו את הקישור.</li><li>פתחו את <b>Chrome</b>, הדביקו בשורת הכתובת ולחצו אנטר.</li><li>בתפריט <span class="kbd">⋮</span> בחרו <b>"התקנת אפליקציה"</b>.</li><li>פתחו את <b>"ניהול לומדה"</b> ממסך הבית.</li></ol>${copy}`;
+  else if (p.inApp) how = `<p>הקישור נפתח בתוך אפליקציה אחרת (כמו וואטסאפ). צריך לפתוח אותו בדפדפן ${p.ios ? "Safari" : "Chrome"}:</p>
+      <a class="btn primary wide" href="${esc(p.ios ? "x-safari-" + link : `intent://${link.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=com.android.chrome;end`)}">פתיחה ב-${p.ios ? "Safari" : "Chrome"}</a>
+      <p class="wlead" style="margin-top:.6rem">אם הכפתור לא עובד, העתיקו את הקישור והדביקו אותו בדפדפן.</p>${copy}`;
+  else if (installEvt) how = `<button class="btn primary wide" type="button" id="adInstall">התקנת אפליקציית הניהול</button>
+      <p class="wlead" style="margin-top:.6rem">אחרי ההתקנה פתחו את <b>"ניהול לומדה"</b> ממסך הבית.</p>`;
+  else if (p.ios) how = `<ol class="isteps"><li>ב-Safari לחצו על <b>שיתוף</b> (או על שלוש הנקודות ואז שיתוף).</li><li>בחרו <b>"הוספה למסך הבית"</b> ולחצו <b>"הוסף"</b>.</li><li>פתחו את <b>"ניהול לומדה"</b> ממסך הבית.</li></ol>`;
+  else if (p.macSafari) how = `<ol class="isteps"><li>בתפריט העליון בחרו <b>קובץ ← הוספה ל-Dock</b>.</li><li>פתחו את <b>"ניהול לומדה"</b> מה-Dock.</li></ol>`;
+  else if (p.firefox) how = `<p>Firefox לא תומך בהתקנת אפליקציות. פתחו את הקישור ב-<b>Chrome</b> או ב-<b>Edge</b>, או ב-<b>Safari</b> באייפון.</p>${copy}`;
+  else how = `<ol class="isteps"><li>בתפריט הדפדפן <span class="kbd">⋮</span> בחרו <b>"התקנת אפליקציה"</b> או <b>"הוספה למסך הבית"</b>${p.android ? "" : ` (במחשב: סמל ההתקנה <span class="kbd">⊕</span> בשורת הכתובת)`}.</li><li>פתחו את <b>"ניהול לומדה"</b> ממסך הבית${p.android ? "" : " או מרשימת האפליקציות"}.</li></ol>`;
+  authShell(`<h1>התקנת אפליקציית הניהול</h1>
+    <p class="wlead">הניהול פועל רק כאפליקציה מותקנת. מתקינים פעם אחת, ואז נכנסים מהסמל "ניהול לומדה" עם קוד המנהל.</p>
+    <div id="adGate">${how}</div>`);
+  const b = document.getElementById("adInstall");
+  b && b.addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); try { const c = await installEvt.userChoice; installEvt = null; if (c && c.outcome === "accepted") adminGate(true); } catch (e) {} });
+  const cp = document.getElementById("adCp");
+  cp && cp.addEventListener("click", async () => { const i = document.getElementById("adLnk"); try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); document.execCommand("copy"); } cp.textContent = "הועתק"; });
+}
 function adminInstallHint(){
   if (isStandalone()){
     // באנדרואיד, אם אפליקציית החניכים מותקנת, קישור לניהול נפתח בתוכה (מסך מלא, בלי אפשרות התקנה).
     // אפליקציית הניהול עצמה נפתחת תמיד עם ?app=admin, וכך יודעים להבחין ביניהן.
-    if (!isAdminApp() || platform().ios || /[?&]app=admin\b/.test(location.search)) return "";
+    if (!isAdminApp() || adminInstalled()) return "";
     return `<div class="msg info adinst"><b>הניהול נפתח כרגע בתוך אפליקציית החניכים.</b> כדי להתקין אותו כאפליקציה נפרדת:
       <ol style="margin:.4rem 0 .5rem;padding-inline-start:1.2rem"><li>העתיקו את הקישור.</li><li>פתחו את Chrome, הדביקו בשורת הכתובת ולחצו אנטר.</li><li>בתפריט <span class="kbd">⋮</span> בחרו <b>"התקנת אפליקציה"</b>.</li></ol>
       <div class="copyrow"><input id="adLnk" readonly value="${esc(new URL("admin/", document.baseURI).href)}" aria-label="קישור לניהול"><button class="btn small" type="button" id="adCp">העתקה</button></div></div>`;
@@ -6027,8 +6077,9 @@ const isStandalone = () => window.matchMedia("(display-mode: standalone)").match
   window.matchMedia("(display-mode: minimal-ui)").matches || window.navigator.standalone === true;
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (document.getElementById("installBox")) installView();
+  if (document.getElementById("adGate")) adminGate();
   const h = document.querySelector(".adinst"); if (h && window.ADMIN_APP){ h.outerHTML = adminInstallHint(); bindAdminInstall(); } });
-window.addEventListener("appinstalled", () => { installEvt = null; if (document.getElementById("installBox")) installView(true); });
+window.addEventListener("appinstalled", () => { installEvt = null; if (document.getElementById("installBox")) installView(true); if (document.getElementById("adGate")) adminGate(true); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
 function platform(){
@@ -6119,7 +6170,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261218190509";
+const APP_VERSION = "20261218191507";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
@@ -6154,7 +6205,9 @@ home = _navWrap(home); courseView = _navWrap(courseView); chapter = _navWrap(cha
   if (hb){ hb.setAttribute("aria-label", T("חזרה למסך הבית")); const b = hb.querySelector("b"); if (b) b.textContent = T("לומדת עזרה ראשונה"); }
 })();
 async function boot(){
-  if (location.hash === "#admin" || window.ADMIN_APP) return adminLogin();
+  // הניהול רק כאפליקציה מותקנת: הכתובת הישנה (#admin) מעבירה לדף הניהול
+  if (location.hash === "#admin" && !window.ADMIN_APP) return location.replace(new URL("admin/", document.baseURI).href);
+  if (window.ADMIN_APP) return adminInstalled() ? adminLogin() : adminGate();
   if (!isStandalone()) return installView();
   const t = ls.get("fa-token");
   if (!t) return loginView();
@@ -6167,7 +6220,7 @@ async function boot(){
   ls.set("fa-token", null); loginView();
 }
 // הניהול תמיד בעברית: אם המכשיר בשפה אחרת, טוענים מחדש בעברית
-window.addEventListener("hashchange", () => { if (location.hash === "#admin"){ if (LANG !== "he") location.reload(); else adminLogin(); } });
+window.addEventListener("hashchange", () => { if (location.hash === "#admin" && !window.ADMIN_APP) location.replace(new URL("admin/", document.baseURI).href); });
 document.getElementById("homeBtn").addEventListener("click", goHome);
 boot();
 setTimeout(checkUpdate, 3000);
