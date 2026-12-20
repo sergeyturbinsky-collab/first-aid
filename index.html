@@ -4116,6 +4116,7 @@ TRUI("en", {
 "מספר תעודת זהות": "ID number (Teudat Zehut)",
 "כניסה": "Log in",
 "מספר תעודת הזהות לא תקין. הקלידו את כל 9 הספרות, כולל ספרת הביקורת.": "The ID number is not valid. Type all 9 digits, including the check digit.",
+"הקלידו את מספר תעודת הזהות.": "Type your ID number.",
 "בודק...": "Checking...",
 "המספר לא מופיע ברשימת המשתתפים. אם נרשמתם לקורס, פנו למדריך.": "This number is not on the participant list. If you registered for the course, contact your instructor.",
 "הכניסה נחסמה זמנית בגלל ניסיונות שגויים. נסו שוב בעוד {m} דקות, או פנו למדריך.": "Login has been temporarily blocked because of wrong attempts. Try again in {m} minutes, or contact your instructor.",
@@ -4371,6 +4372,7 @@ TRUI("ru", {
 "מספר תעודת זהות": "Номер удостоверения личности (теудат зеут)",
 "כניסה": "Войти",
 "מספר תעודת הזהות לא תקין. הקלידו את כל 9 הספרות, כולל ספרת הביקורת.": "Номер удостоверения личности неверный. Введите все 9 цифр, включая контрольную.",
+"הקלידו את מספר תעודת הזהות.": "Введите номер удостоверения личности.",
 "בודק...": "Проверяем...",
 "המספר לא מופיע ברשימת המשתתפים. אם נרשמתם לקורס, פנו למדריך.": "Этого номера нет в списке участников. Если вы записались на курс, обратитесь к инструктору.",
 "הכניסה נחסמה זמנית בגלל ניסיונות שגויים. נסו שוב בעוד {m} דקות, או פנו למדריך.": "Вход временно заблокирован из-за неверных попыток. Попробуйте снова через {m} мин. или обратитесь к инструктору.",
@@ -4882,15 +4884,6 @@ function setSession(token, r){
 }
 function sessionExpired(){ S = null; ls.set("fa-token", null); loginView(T("פג תוקף הכניסה. היכנסו שוב עם מספר תעודת הזהות.")); }
 
-// בדיקת ספרת ביקורת של ת.ז. ישראלית
-function validTz(v){
-  const d = String(v || "").replace(/\D/g, "");
-  if (d.length < 5 || d.length > 9) return false;
-  const p = d.padStart(9, "0"); let s = 0;
-  for (let i = 0; i < 9; i++){ let x = +p[i] * (i % 2 ? 2 : 1); if (x > 9) x -= 9; s += x; }
-  return s % 10 === 0;
-}
-
 // ===== כותרת =====
 function renderTop(){
   const meter = document.getElementById("meter");
@@ -4962,7 +4955,7 @@ function loginView(msg){
     <p class="wlead">${T("הכניסה מיועדת למשתתפי הקורס בלבד.")}</p>
     ${heNote()}
     <form id="lf" novalidate>
-      <label class="field" for="tz">${T("מספר תעודת זהות")}<input id="tz" type="text" inputmode="numeric" autocomplete="off" maxlength="9" required></label>
+      <label class="field" for="tz">${T("מספר תעודת זהות")}<input id="tz" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" required></label>
       <div id="lmsg" aria-live="polite">${msg ? `<div class="msg info">${esc(msg)}</div>` : ""}</div>
       <button class="btn primary wide" type="submit">${T("כניסה")}</button>
     </form>`);
@@ -4970,8 +4963,8 @@ function loginView(msg){
   bindSos(app); bindLang(app);
   f.addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const tz = tzI.value.replace(/\D/g, "");
-    if (!validTz(tz)){ m.innerHTML = `<div class="msg bad">${T("מספר תעודת הזהות לא תקין. הקלידו את כל 9 הספרות, כולל ספרת הביקורת.")}</div>`; return; }
+    const tz = tzI.value.replace(/\s+/g, " ").trim();
+    if (!tz){ m.innerHTML = `<div class="msg bad">${T("הקלידו את מספר תעודת הזהות.")}</div>`; return; }
     const b = f.querySelector("button"); b.disabled = true; m.innerHTML = `<p class="loading">${T("בודק...")}</p>`;
     try {
       const r = await rpc("lomda_login", { p_tz: tz, p_phone4: null });
@@ -5856,7 +5849,7 @@ function groupPanel(g){
 
     <section class="sec"><h2>הוספת משתתפים לקבוצה</h2>
       <form id="addf" novalidate>
-        <label class="field wide" for="tzs">מספרי תעודות זהות (אחד בכל שורה, או מופרדים בפסיק או ברווח)<textarea id="tzs" rows="3" inputmode="numeric"></textarea></label>
+        <label class="field wide" for="tzs">מספרי תעודות זהות (אחד בכל שורה, או מופרדים בפסיק). נרשם בדיוק מה שמקלידים, גם אותיות<textarea id="tzs" rows="3" spellcheck="false"></textarea></label>
         <div class="row"><button class="btn primary" type="submit">הוספה ל"${esc(g.name)}"</button></div>
         <div id="addmsg" aria-live="polite"></div>
         <p class="wlead">מספר שכבר קיים בקבוצה אחרת יעבור לקבוצה הזו. הפרטים וההתקדמות שלו יישמרו.</p>
@@ -5901,7 +5894,7 @@ function bindGroupPanel(g){
   document.getElementById("addf").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const raw = document.getElementById("tzs").value, m = document.getElementById("addmsg");
-    const tzs = raw.split(/[\s,;]+/).map(s => s.replace(/\D/g, "")).filter(Boolean);
+    const tzs = raw.split(/[\r\n,;\t]+/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
     if (!tzs.length){ m.innerHTML = `<div class="msg info">הקלידו לפחות מספר תעודת זהות אחד.</div>`; return; }
     try {
       const r = await admin("add", { tzs, group_id: g.id });
@@ -5909,8 +5902,8 @@ function bindGroupPanel(g){
       if (r.added) parts.push(`נוספו ${r.added}`);
       if (r.updated) parts.push(`עודכנו ${r.updated}`);
       const bad = (r.invalid || []);
-      if (bad.length && !r.added && !r.updated){ m.innerHTML = `<div class="msg bad">מספרים לא תקינים (ספרת ביקורת שגויה): ${bad.map(esc).join(", ")}</div>`; return; }
-      adminHome(parts.join(", ") + (bad.length ? `. מספרים לא תקינים שלא נוספו: ${bad.join(", ")}` : "."));
+      if (bad.length && !r.added && !r.updated){ m.innerHTML = `<div class="msg bad">ארוכים מדי (עד 30 תווים): ${bad.map(esc).join(", ")}</div>`; return; }
+      adminHome(parts.join(", ") + (bad.length ? `. ארוכים מדי (עד 30 תווים) ולא נוספו: ${bad.map(esc).join(", ")}` : "."));
     } catch (e) { if (e.message !== "auth") m.innerHTML = `<div class="msg bad">${NET_ERR}</div>`; }
   });
 }
@@ -6256,7 +6249,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261218193553";
+const APP_VERSION = "20261220172104";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
