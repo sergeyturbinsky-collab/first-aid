@@ -5110,7 +5110,9 @@ async function pushSubscribe(){
   pushSynced = true; return true;
 }
 // אישור התראות הוא תנאי לשימוש (כמו ההתקנה). מכשיר שלא תומך בהתראות, או חניך שסיים את הקורס, לא נחסם.
-const needsNotify = () => !preview && !!S && pushOk() && !S.completed && Notification.permission !== "granted";
+// דפדפן סמסונג (Samsung Internet): אישור ההתראות לא עובד בו, ולכן הוא פטור (לבקשת המדריך, 21.12.2026)
+const isSamsung = () => /SamsungBrowser/i.test(navigator.userAgent || "");
+const needsNotify = () => !preview && !!S && pushOk() && !isSamsung() && !S.completed && Notification.permission !== "granted";
 function notifyGate(welcome){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
   const p = platform(), denied = Notification.permission === "denied";
@@ -6249,7 +6251,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261220172104";
+const APP_VERSION = "20261221075734";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
