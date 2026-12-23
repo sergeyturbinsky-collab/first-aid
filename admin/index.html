@@ -5124,7 +5124,17 @@ async function pushSubscribe(){
 // דפדפן סמסונג (Samsung Internet): אישור ההתראות לא עובד בו, ולכן הוא פטור (לבקשת המדריך, 21.12.2026)
 const isSamsung = () => /SamsungBrowser/i.test(navigator.userAgent || "");
 // במחשב: אין חובת התקנה ואין חובת התראות (לבקשת המדריך, 23.12.2026)
-const isDesktop = () => { const ua = navigator.userAgent || "", p = platform(); return !p.ios && !p.android && !/Mobi|Tablet|Silk|Kindle/i.test(ua) && !(/Linux|X11/.test(ua) && navigator.maxTouchPoints > 0); };
+// זיהוי אוטומטי, לא לפי בחירת המשתמש: גם טלפון ב"אתר למחשב" (שמתחזה למחשב) מזוהה כטלפון לפי מסך המגע וגודל המסך הפיזי
+const isDesktop = () => {
+  const ua = navigator.userAgent || "", p = platform(), mm = (q) => { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
+  if (p.ios || p.android || /Mobi|Tablet|Silk|Kindle|Opera Mini|IEMobile/i.test(ua)) return false;
+  if (navigator.userAgentData && navigator.userAgentData.mobile) return false;
+  const touch = (navigator.maxTouchPoints || 0) > 0 || mm("(any-pointer: coarse)");
+  if (!touch) return true;
+  const small = Math.min(screen.width || 0, screen.height || 0) < 820;
+  const noFine = !mm("(any-pointer: fine)");
+  return !(small || noFine);
+};
 const needsNotify = () => !preview && !!S && pushOk() && !isSamsung() && !isDesktop() && !S.completed && Notification.permission !== "granted";
 function notifyGate(welcome){
   cleanupWidgets(); document.body.classList.remove("wide"); renderTop();
@@ -6275,7 +6285,7 @@ function installView(justInstalled){
 }
 
 /* =================== עדכון אוטומטי =================== */
-const APP_VERSION = "20261223151227";
+const APP_VERSION = "20261223152618";
 let updateReady = false;
 // מצבים שבהם מותר לרענן בלי לאבד עבודה: לא באמצע מבחן, בוחן או טופס
 function safeToReload(){
